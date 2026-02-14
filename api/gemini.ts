@@ -1,3 +1,4 @@
+
 // @ts-nocheck
 // IMPORTANT: This file is designed to be a self-contained serverless function.
 // It includes all necessary schemas and logic to avoid complex dependencies.
@@ -2302,6 +2303,12 @@ export default async function handler(req: Request): Promise<Response> {
             // ... All cases from geminiService.ts will be implemented here
             case 'analyzeProspects': {
                 const { brief } = body;
+                
+                // CRITICAL FIX: Truncate prospect list to avoid token limits (1M tokens limit)
+                // 300k chars is roughly 75k tokens, well within limits but generous for content
+                const MAX_CHARS = 300000;
+                const truncatedList = brief.prospectList ? brief.prospectList.substring(0, MAX_CHARS) : '';
+                
                 const prompt = `
                     Act as a Quantitative Analyst and a master of psychographics. Your task is to perform a deep analysis of the provided context to create a hedge-fund-grade Ideal Customer Profile.
 
@@ -2310,7 +2317,7 @@ export default async function handler(req: Request): Promise<Response> {
                     - Company Website: ${brief.contextualUrl || 'Not provided'}
                     - Competitor Website: ${brief.competitorUrl || 'Not provided'}
                     - Golden Customer List:
-                    ${brief.prospectList}
+                    ${truncatedList}
 
                     **Your Mandate:**
                     1.  **Infer Demographics:** Use data synthesis to infer the likely age range, income level, and common geographic locations for these professionals.

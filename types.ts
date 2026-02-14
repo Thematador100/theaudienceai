@@ -1,17 +1,13 @@
 
-
-
-
 export interface BuyingTrigger {
   trigger: string;
   implication: string;
 }
 
-// New interface for deeper psychological insights
 export interface Motivation {
-    driver: string; // e.g., "Desire for Status", "Fear of Missing Out"
-    description: string; // How this manifests in the audience
-    purchasingImplication: string; // How this influences their buying decisions
+    driver: string;
+    description: string;
+    purchasingImplication: string;
 }
 
 export interface Demographics {
@@ -24,11 +20,10 @@ export interface Psychographics {
   interests: string[];
   motivations: Motivation[];
   onlineBehavior: string[];
-  dataSignals: string[]; // Actionable data points for filtering
-  buyingTriggers: BuyingTrigger[]; // Replaces stateOfAwareness with actionable intent signals
+  dataSignals: string[];
+  buyingTriggers: BuyingTrigger[];
 }
 
-// --- NEW QUANTITATIVE & PSYCHOLINGUISTIC TYPES ---
 export interface QuantitativeModel {
     decisionScoreFormula: string;
     variableDefinitions: {
@@ -62,7 +57,6 @@ export interface AngleUpliftCell {
     uplift: number;
 }
 
-
 export interface DataVisualizationSuiteForQuant {
     decisionDecomposition: DecisionDecompositionPoint[];
     angleUplift: AngleUpliftCell[];
@@ -83,6 +77,11 @@ export interface PsycholinguisticRoutingEngine {
     heroVariants: HeroVariant[];
 }
 
+export interface EngineeringWedge {
+    toolConcept: string;
+    valueProp: string;
+    demonstrationOfPower: string;
+}
 
 export interface SharedProfile {
   commonIndustries: string[];
@@ -94,6 +93,7 @@ export interface SharedProfile {
   dataVisualizationSuite: DataVisualizationSuiteForQuant;
   demographics: Demographics;
   psychographics: Psychographics;
+  engineeringWedge: EngineeringWedge;
   methodology?: string[];
 }
 
@@ -102,6 +102,7 @@ export interface LookalikeProspect {
   jobTitle: string;
   companyName: string;
   rationale: string;
+  demonstrationOfPower: string; // Specific value-first action
   linkedinSearchQuery: string;
   googleDorkQuery: string;
   validationStatus?: 'Validated' | 'Needs Review';
@@ -120,16 +121,16 @@ export interface DiscoveredAudience {
   dataVisualizationSuite: DataVisualizationSuiteForQuant;
   demographics: Demographics;
   psychographics: Psychographics;
+  engineeringWedge: EngineeringWedge;
   methodology?: string[];
   marketSizeEstimate?: string;
   urgencyLevel?: string;
 }
 
-// --- B2C Specific Types ---
 export interface B2CPsychographics {
     definingInterests: string[];
     passionsAndHobbies: string[];
-    mediaConsumptionHabits: string[]; // e.g., 'Listens to The Tim Ferriss Show', 'Follows @garyvee on Instagram'
+    mediaConsumptionHabits: string[];
     influencersTheyTrust: string[];
     b2cBuyingTriggers: BuyingTrigger[];
 }
@@ -141,24 +142,18 @@ export interface B2CDiscoveredAudience {
     dataVisualizationSuite: DataVisualizationSuiteForQuant;
     demographics: Demographics;
     psychographics: B2CPsychographics;
+    engineeringWedge: EngineeringWedge;
     methodology?: string[];
     marketSizeEstimate?: string;
     urgencyLevel?: string;
 }
 
-export interface B2CAnalysisResult {
-    // For potential future B2C lead expansion
-    // For now, discovery is the main B2C path
-}
-
-// --- Psycholinguistic Analysis ---
 export interface MarketMindAnalysis {
     dominantEmotionalDrivers: { emotion: string; weight: number; rationale: string; }[];
     hotButtonKeywords: { keyword: string; context: string; }[];
     psycholinguisticRoutingEngine: PsycholinguisticRoutingEngine;
 }
 
-// --- Starving Crowd Specific Types ---
 export interface GauntletChecklist {
     isAspirin: boolean;
     isStarvingCrowd: boolean;
@@ -177,7 +172,6 @@ export interface SalesPitchAsset {
     pitchScript: string;
     videoScenePrompt: string;
 }
-
 
 export interface OpportunityBrief {
     gauntletVerdict: {
@@ -234,9 +228,6 @@ export interface OpportunityBrief {
     urgencyLevel?: string;
 }
 
-
-// --- Universal Types ---
-
 export interface ScoredProspect {
   prospectInfo: string;
   fitScore: number;
@@ -252,9 +243,8 @@ export interface PricingTier {
 
 export interface PricingModel {
     tiers: PricingTier[];
-    additionalCharges?: string; // e.g., "One-time setup fee of $500", "Usage-based fees for API calls over 1M/month"
+    additionalCharges?: string;
 }
-
 
 export interface ProductIdea {
     ideaName: string;
@@ -263,11 +253,11 @@ export interface ProductIdea {
     financialNarrative: string;
     aiLeveragePoint: string;
     pricingModel: PricingModel;
-    monetizationPathways: string[]; // e.g., "Consulting Retainers", "One-off Audits", "Affiliate Partnerships"
+    monetizationPathways: string[];
 }
 
 export interface LeadSourceProtocol {
-    sourcePlatform: string; // e.g., 'LinkedIn Sales Navigator', 'Apollo.io', 'BuiltWith'
+    sourcePlatform: string;
     filteringCriteria: string[];
     rationale: string;
 }
@@ -279,7 +269,6 @@ export interface MonetizationStrategy {
     leadSourceProtocol: LeadSourceProtocol[];
 }
 
-// --- AI Venture Architect Types ---
 export interface DataFeasibilityAnalysis {
     feasibilityScore: 'High' | 'Medium' | 'Low' | 'Very Low';
     rationale: string;
@@ -326,93 +315,54 @@ export interface AIVentureBlueprint {
     methodology?: string[];
 }
 
-// --- AI Code Foundry Types ---
 export interface AICode {
     generatedCode: string;
 }
 
-// --- Image Foundry Types ---
 export interface ImageFoundryResult {
     images: string[];
 }
 
-// --- AI Sales Co-pilot Types ---
 export interface SalesCopilotResponse {
     suggestedResponse: string;
     psychologicalTactic: string;
 }
 
-// --- Sovereign Engine Types ---
 export interface SovereignEngineReport {
     workflowSummary: string;
     executionLog: { step: number; action: string; status: string }[];
     finalOutput: { assetName: string; content: string }[];
 }
 
-
-// A single, powerful brief that adapts to the analysis type
 export interface StrategicBrief {
     analysisType: 'b2b' | 'b2c' | 'starvingCrowd' | 'competitiveDisplacement' | 'veoVideo' | 'videoStrategy' | 'aiVentureArchitect' | 'b2cDecon' | 'dominanceBlueprint' | 'alphaSignal' | 'chimericAgent' | 'loneWolf' | 'b2bPlaybook' | 'gatekeeperBypass' | 'cashflowProtocol' | 'realEstateAlpha' | 'imageFoundry' | 'salesCopilot' | 'sovereignEngine' | 'archimedesProtocol' | 'aiVideoFoundry' | 'edgarAnomaly';
-    // Universal Context URL
     contextualUrl?: string;
-    
-    // Service Description for Video Strategy
     serviceDescription?: string;
-
-    // AI Venture Architect & Dominance Blueprint
     businessConcept?: string;
-    
-    // Gatekeeper Bypass
     opportunityDescription?: string;
-
-    // Alpha Signal Protocol
     revenueTarget?: string;
     timeframe?: string;
     areaOfInterest?: string;
-
-    // Chimeric Agent Protocol
     subjectProfile?: string;
-    
-    // Cashflow Protocol
     coreSkill?: string;
-
-    // Image Foundry
     prompt?: string;
-    
-    // AI Video Foundry
     script?: string;
-
-    // AI Sales Co-pilot
     salesContext?: string;
     prospectObjection?: string;
-
-    // Sovereign Engine
     workflowDescription?: string;
     initialInput?: string;
-
-    // B2B Playbook
     playbookType?: 'b2b' | 'b2c';
     discoveryHypothesis?: string;
-    
-    // Real Estate Alpha
     realEstateNiche?: 'taxDeeds' | 'probate' | 'preForeclosure' | 'postForeclosure' | 'commercialFlips' | 'partitions' | 'eminentDomain' | 'hoaLiens';
     customInfluences?: string;
     uploadedData?: string;
-// FIX: Add missing optional properties for Real Estate Alpha analysis
     strategicLens?: string;
     customStrategicLens?: string;
-
-    // EDGAR Anomaly Scanner
     companyIdentifier?: string;
-
-
-    // B2B/B2C Goal
     goal?: 'discover' | 'expand';
-    // B2B Fields
     industry?: string;
     prospectList?: string;
     competitorUrl?: string;
-    // B2C Fields
     productCategory?: string;
     influentialBrands?: string;
     customerPersonas?: string;
@@ -421,13 +371,8 @@ export interface StrategicBrief {
     passionsAndHobbies?: string;
     influencersTheyTrust?: string;
     knownB2CTriggers?: { trigger: string; implication: string; }[];
-    // Starving Crowd Fields
-    // areaOfInterest?: string; // Already in Alpha Signal
     targetDemographic?: string;
 }
-
-
-// --- Playbook Types (B2B vs B2C) ---
 
 export interface ClientAcquisitionEngine {
     tractionChannelAnalysis: {
@@ -449,7 +394,6 @@ export interface ClientAcquisitionEngine {
     };
 }
 
-// FIX: Added missing OutreachAutomationProtocol interface
 export interface OutreachAutomationProtocol {
     agentPersona: string;
     channel: string;
@@ -460,6 +404,11 @@ export interface OutreachAutomationProtocol {
     personalizationLogic: string;
 }
 
+export interface PreeminenceProtocol {
+    authorityAngle: string;
+    trustedAdvisorStrategy: string;
+    valueFirstMechanism: string;
+}
 
 interface BasePlaybook {
     positioningStatement: string;
@@ -472,6 +421,8 @@ interface BasePlaybook {
         salesPitchAsset: SalesPitchAsset;
     };
     marketingFunnel: string[];
+    engineeringWedge: EngineeringWedge;
+    preeminenceProtocol: PreeminenceProtocol;
     finalWisdom: string;
 }
 
@@ -482,7 +433,6 @@ export interface B2BHighLeveragePlaybook extends BasePlaybook {
         protocolSteps: string[];
     };
     clientAcquisitionEngine: ClientAcquisitionEngine;
-    // FIX: Added missing optional outreachAutomationProtocol property
     outreachAutomationProtocol?: OutreachAutomationProtocol;
 }
 
@@ -502,9 +452,8 @@ export interface B2CHighLeveragePlaybook extends BasePlaybook {
 
 export type HighLeveragePlaybook = B2BHighLeveragePlaybook | B2CHighLeveragePlaybook;
 
-// --- Competitive Displacement Types ---
 export interface TrafficAnalysis {
-    marketPosition: string; // "Niche Player", "Market Leader", "Emerging Challenger"
+    marketPosition: string;
     supportingSignals: string[];
 }
 
@@ -538,8 +487,6 @@ export interface VideoStrategy {
     distributionStrategy: string;
 }
 
-
-// --- Alpha Acquisition Types ---
 export interface ChannelPartnershipProtocol {
     idealPartnerProfile: string;
     aiPoweredSearchQueries: string[];
@@ -548,7 +495,7 @@ export interface ChannelPartnershipProtocol {
 
 export interface BuyingTriggerProtocol {
     triggerEvent: string;
-    signalIntelligence: string; // Where to find the signal
+    signalIntelligence: string;
     strategicApproach: string;
 }
 
@@ -557,7 +504,6 @@ export interface AlphaAcquisitionPlaybook {
     buyingTriggerProtocol: BuyingTriggerProtocol[];
 }
 
-// --- B2C Market Deconstruction ---
 export interface B2CMarketDeconstruction {
     influentialBrands: string[];
     competitorBrands: string[];
@@ -568,10 +514,9 @@ export interface B2CMarketDeconstruction {
     methodology?: string[];
 }
 
-// --- Unfair Advantage Sales Protocol ---
 export interface UnfairAdvantageSalesProtocol {
     agoraAngle: {
-        marketSophisticationLevel: string; // e.g., "Level 1: Unaware", "Level 5: Most Sophisticated"
+        marketSophisticationLevel: string;
         headlineAndHook: string;
         coreBodyCopyAngle: string;
     };
@@ -592,8 +537,6 @@ export interface UnfairAdvantageSalesProtocol {
     };
 }
 
-
-// --- Dominance Blueprint Types ---
 export interface SEOCompetitorAnalysis {
     competitorUrl: string;
     weaknesses: {
@@ -608,7 +551,7 @@ export interface SEOCompetitorAnalysis {
 
 export interface AIPoweredSEOProtocol {
     keywordClusterAnalysis: {
-        clusterName: string; // e.g., "AI Car Inspection Cost"
+        clusterName: string;
         keywords: string[];
         searchIntent: 'Informational' | 'Commercial' | 'Transactional' | 'Navigational';
     }[];
@@ -618,11 +561,11 @@ export interface AIPoweredSEOProtocol {
         angle: string;
     }[];
     programmaticSEOAngle: {
-        angleName: string; // e.g., "Car Inspection Checklist for [Car Make] [Car Model]"
+        angleName: string;
         description: string;
     };
     highAuthorityBacklinkStrategy: {
-        target: string; // e.g., "Automotive Blogs", "Tech Review Sites"
+        target: string;
         outreachAngle: string;
     };
     competitorAnalysis?: SEOCompetitorAnalysis;
@@ -630,7 +573,7 @@ export interface AIPoweredSEOProtocol {
 
 export interface PhygitalSynergyProtocol {
     fieldOperatorToolkit: string[];
-    dataFlywheelEffect: string; // How physical data improves the AI
+    dataFlywheelEffect: string;
 }
 
 export interface ValuationMultiplier {
@@ -688,7 +631,7 @@ export interface DominanceBlueprint {
         coreStrategy: string;
         rationale: string;
         cleverTactics: {
-            tacticName: string; // e.g., "Engineering as Marketing"
+            tacticName: string;
             description: string;
         }[];
     };
@@ -707,11 +650,11 @@ export interface DominanceBlueprint {
         outreachAngle: string;
     };
     consultingAngle: {
-        positioningStatement: string; // For the consultant (user)
-        prospectPositioning: string; // For the business receiving the blueprint
+        positioningStatement: string;
+        prospectPositioning: string;
         outreachAngle: string;
         pricingRecommendation: {
-            tier: string; // e.g., "Strategic Blueprint", "Implementation Retainer"
+            tier: string;
             price: string;
             description: string;
         }[];
@@ -740,7 +683,6 @@ export interface PhyGitalVideoStrategy {
     distributionPlan: string;
 }
 
-// --- Landing Page Architect Types ---
 export interface LandingPageSection {
     sectionType: 'hero' | 'problem' | 'solution' | 'features' | 'socialProof' | 'callToAction' | 'faq';
     headline: string;
@@ -754,7 +696,6 @@ export interface LandingPageBlueprint {
     sections: LandingPageSection[];
 }
 
-// --- AI Video Foundry Types ---
 export interface AIVideoFoundryReport {
     title: string;
     directorsCut: {
@@ -782,17 +723,16 @@ export interface AIVideoFoundryReport {
     };
 }
 
-// --- Alpha Signal Protocol Types ---
 export interface RevenuePlay {
     playName: string;
     probabilityOfSuccess: {
-        score: number; // 0-100
+        score: number;
         rationale: string;
     };
     potentialRevenue: string;
     requiredAssets: string[];
     psychologicalEdge: {
-        principle: string; // e.g., "Availability Heuristic", "Social Proof"
+        principle: string;
         application: string;
     };
     executionSteps: string[];
@@ -808,7 +748,6 @@ export interface AlphaSignalReport {
     methodology: string[];
 }
 
-// --- Chimeric Agent Protocol Types ---
 export interface HighStakesSolution {
     solutionName: string;
     problemDomain: string;
@@ -826,11 +765,10 @@ export interface ChimericAgentReport {
     methodology: string[];
 }
 
-// --- Lone Wolf Protocol Types ---
 export interface LoneWolfPlay {
     playName: string;
-    incomePotential: string; // e.g., "$10k-$20k / week"
-    timeToFirstCash: string; // e.g., "7-14 days"
+    incomePotential: string;
+    timeToFirstCash: string;
     requiredAssets: string[];
     gatekeeperBypassTactic: {
         tactic: string;
@@ -849,7 +787,6 @@ export interface LoneWolfReport {
     methodology: string[];
 }
 
-// --- Gatekeeper Bypass Protocol Types ---
 export interface GatekeeperBypassReport {
     targetAudienceDeconstruction: {
         profile: string;
@@ -873,7 +810,6 @@ export interface GatekeeperBypassReport {
     methodology: string[];
 }
 
-// --- Cashflow Protocol Types ---
 export interface CashflowProtocolReport {
     mindsetCalibration: {
         corePrinciple: string;
@@ -887,7 +823,7 @@ export interface CashflowProtocolReport {
     };
     prospectingDirective: {
         idealClientProfile: string;
-        killListQuery: string; // The exact search query
+        killListQuery: string;
     };
     closingScript: {
         opening: string;
@@ -906,13 +842,11 @@ export interface CashflowProtocolReport {
     };
 }
 
-
-// --- Real Estate Alpha Types ---
 export interface MarketDataPoint {
     county: string;
     leverageScore: number;
     medianPrice: number;
-    foreclosureRate: number; // As a percentage, e.g., 1.5 for 1.5%
+    foreclosureRate: number;
 }
 export interface MarketOpportunityChart {
     title: string;
@@ -921,9 +855,9 @@ export interface MarketOpportunityChart {
 
 export interface DealEconomicsChart {
     title: string;
-    labels: string[]; // e.g., "Acquisition Cost", "Rehab Costs", "Holding Costs", "ARV"
+    labels: string[];
     datasets: {
-        label: string; // e.g., "Sample Deal"
+        label: string;
         data: number[];
     }[];
 }
@@ -1034,7 +968,6 @@ export interface RealEstateAlphaReport {
     };
 }
 
-// --- EDGAR Anomaly Scanner Types ---
 export interface EdgarAnomalyReport {
     companyName: string;
     summary: string;
@@ -1054,8 +987,6 @@ export interface EdgarAnomalyReport {
     methodology: string[];
 }
 
-
-// --- Archimedes Protocol Types ---
 export interface ToolingOption {
     name: string;
     rationale: string;
@@ -1119,7 +1050,6 @@ export interface ArchimedesProtocolReport {
     };
 }
 
-// --- First Strike Protocol Types ---
 export interface TargetDossier {
     archetypeDescription: string;
     godTierDorkQueries: string[];
@@ -1128,8 +1058,6 @@ export interface TargetDossier {
 
 export type FirstStrikeReport = TargetDossier[];
 
-
-// --- Sovereign Protocol Types ---
 export interface SovereignTask {
     id: string;
     brief: string;
@@ -1139,21 +1067,20 @@ export interface SovereignTask {
         type: 'copy' | 'prompt' | 'data' | 'integration' | 'microToolBlueprint';
         title: string;
         content: string;
-        url?: string; // For integration type
+        url?: string;
     }[];
-    insight?: string; // Agentic Feedback Loop: Educates the user.
-    suggestedNextTask?: string; // Agentic Feedback Loop: Proposes next action.
+    insight?: string;
+    suggestedNextTask?: string;
 }
 
 export interface SovereignAgent {
     id: string;
-    agentType: string; // e.g., "Outreach Agent"
-    overallBrief: string; // The agent's core function
-    status: 'Idle' | 'Active' | 'Error'; // Overall agent status
+    agentType: string;
+    overallBrief: string;
+    status: 'Idle' | 'Active' | 'Error';
     tasks: SovereignTask[];
 }
 
-// --- Market Intelligence Cartographer Types ---
 export interface KeyPlayer {
     name: string;
     marketPosition: 'Leader' | 'Challenger' | 'Niche Specialist' | 'Emerging';
@@ -1163,7 +1090,7 @@ export interface KeyPlayer {
 export interface AudienceSegment {
     name: string;
     description: string;
-    sizeEstimate: string; // e.g., "Large & Growing", "Small but High-Value"
+    sizeEstimate: string;
 }
 
 export interface WhitespaceOpportunity {
@@ -1174,13 +1101,13 @@ export interface WhitespaceOpportunity {
 
 export interface MarketMap {
     executiveSummary: string;
+    // FIX: Changed Player to KeyPlayer
     keyPlayers: KeyPlayer[];
     audienceSegments: AudienceSegment[];
     whitespaceOpportunities: WhitespaceOpportunity[];
     methodology: string[];
 }
 
-// --- Project Management Types ---
 export interface ProjectResults {
   analysisResult: AnalysisResult | null;
   discoveryResult: DiscoveredAudience[] | null;
@@ -1215,7 +1142,6 @@ export interface ProjectResults {
   aiVideoFoundryReport: AIVideoFoundryReport | null;
   edgarAnomalyReport: EdgarAnomalyReport | null;
 }
-
 
 export interface Project {
     id: string;

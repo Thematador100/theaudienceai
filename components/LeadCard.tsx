@@ -1,13 +1,6 @@
+
 import React, { useState } from 'react';
 import { LookalikeProspect } from '../types';
-
-const createLinkedInSearchUrl = (query: string): string => {
-  return `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(query)}`;
-};
-
-const createGoogleSearchUrl = (query: string): string => {
-  return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
-};
 
 interface LeadCardProps {
     prospect: LookalikeProspect;
@@ -19,126 +12,78 @@ interface LeadCardProps {
 
 const getHighlightedText = (text: string, filter?: string, advancedFilter?: string): { __html: string } => {
     const combinedFilter = `${filter || ''} ${advancedFilter || ''}`.trim();
-
-    if (!combinedFilter) {
-        return { __html: text };
-    }
-
-    const searchTerms = combinedFilter.toLowerCase().match(/"[^"]+"|[\w']+/g)?.filter(term => term) || [];
-    
-    if (searchTerms.length === 0) {
-        return { __html: text };
-    }
-    
-    const escapedTerms = searchTerms.map(term => 
-        term.replace(/"/g, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    );
-    
-    const regex = new RegExp(`(${escapedTerms.join('|')})`, 'gi');
-    
-    const highlightedText = text.replace(regex, (match) => 
-        `<mark class="bg-yellow-400 text-black px-0.5 rounded">${match}</mark>`
-    );
-    
-    return { __html: highlightedText };
+    if (!combinedFilter) return { __html: text };
+    const terms = combinedFilter.toLowerCase().match(/"[^"]+"|[\w']+/g)?.filter(t => t) || [];
+    if (terms.length === 0) return { __html: text };
+    const escaped = terms.map(t => t.replace(/"/g, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const regex = new RegExp(`(${escaped.join('|')})`, 'gi');
+    const highlighted = text.replace(regex, (match) => `<mark class="bg-amber-400/50 text-white px-0.5 rounded">${match}</mark>`);
+    return { __html: highlighted };
 };
 
-
 const LeadCard: React.FC<LeadCardProps> = ({ prospect, isSelected, onToggleSelect, filter, advancedFilter }) => {
-  const searchUrl = createLinkedInSearchUrl(prospect.linkedinSearchQuery);
-  const googleDorkUrl = createGoogleSearchUrl(prospect.googleDorkQuery);
-  const [showRationale, setShowRationale] = useState(false);
+  const [showResearch, setShowResearch] = useState(false);
   
-  const getStatusBadge = () => {
-    if (!prospect.validationStatus) return null;
-
-    const baseClasses = "absolute top-3 right-3 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center space-x-1";
-    const statusClasses = prospect.validationStatus === 'Validated' 
-      ? "bg-green-900/50 text-green-300 border border-green-700" 
-      : "bg-yellow-900/50 text-yellow-300 border border-yellow-700";
-    
-    return (
-      <div 
-        className={`${baseClasses} ${statusClasses} ${prospect.validationRationale ? 'cursor-pointer' : ''}`}
-        onClick={() => prospect.validationRationale && setShowRationale(prev => !prev)}
-        title="Click to see rationale"
-      >
-        <span>{prospect.validationStatus}</span>
-        {prospect.validationRationale && (
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
-            <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-          </svg>
-        )}
-      </div>
-    );
-  }
-
-
   return (
-    <div className="relative bg-slate-800/70 rounded-xl border border-slate-700 shadow-2xl p-6 flex flex-col space-y-4 transform hover:scale-105 hover:border-blue-500 transition-all duration-300">
+    <div className={`relative bg-slate-900 border ${isSelected ? 'border-amber-500 ring-1 ring-amber-500' : 'border-slate-700'} rounded-xl shadow-2xl p-6 flex flex-col space-y-4 transition-all duration-300 group`}>
       <input
         type="checkbox"
-        className="absolute top-4 left-4 h-5 w-5 rounded bg-slate-700 border-slate-500 text-indigo-500 focus:ring-indigo-600 cursor-pointer"
-        aria-label={`Select ${prospect.fullName}`}
+        className="absolute top-4 left-4 h-5 w-5 rounded bg-slate-700 border-slate-500 text-amber-500 focus:ring-amber-600 cursor-pointer z-10"
         checked={isSelected}
         onChange={() => onToggleSelect(prospect.fullName)}
       />
-      {getStatusBadge()}
+      
       <div className="pl-8">
         <h3 
-          className="text-lg font-bold text-teal-300 pr-24"
+          className="text-xl font-bold text-slate-100"
           dangerouslySetInnerHTML={getHighlightedText(prospect.fullName, filter, advancedFilter)}
         />
-        <p 
-          className="text-blue-400 text-sm"
-          dangerouslySetInnerHTML={getHighlightedText(prospect.jobTitle, filter, advancedFilter)}
-        />
-        <p 
-          className="text-slate-400 text-sm font-semibold"
-          dangerouslySetInnerHTML={getHighlightedText(prospect.companyName, filter, advancedFilter)}
-        />
+        <p className="text-slate-400 text-sm font-semibold uppercase tracking-wider mt-1" dangerouslySetInnerHTML={getHighlightedText(`${prospect.jobTitle} @ ${prospect.companyName}`, filter, advancedFilter)} />
       </div>
 
-      {showRationale && prospect.validationRationale && (
-        <div className="p-3 bg-slate-900/50 border border-slate-700 rounded-lg transition-all duration-300 ease-in-out">
-          <p className="text-xs font-bold text-slate-300">Validation Rationale:</p>
-          <p className="text-xs text-slate-400 italic mt-1">{prospect.validationRationale}</p>
-        </div>
-      )}
+      <div className="bg-amber-500/10 border border-amber-500/30 p-4 rounded-lg">
+        <h4 className="text-xs font-bold text-amber-400 uppercase mb-2 flex items-center">
+            <span className="mr-2">⚡</span> Demonstration of Power
+        </h4>
+        <p className="text-slate-200 text-sm italic font-medium leading-relaxed">
+            "{prospect.demonstrationOfPower}"
+        </p>
+      </div>
 
-      <blockquote className="border-l-4 border-blue-500 pl-4 italic text-slate-300 text-xs bg-slate-900/50 p-3 rounded-r-lg">
-        {prospect.rationale}
-      </blockquote>
+      <div className="p-3 bg-slate-950/50 rounded-lg border border-slate-800">
+        <h4 className="text-[10px] font-bold text-slate-500 uppercase mb-1">Strategic Rationale</h4>
+        <p className="text-slate-400 text-xs leading-relaxed">{prospect.rationale}</p>
+      </div>
 
-      <div className="pt-2 flex-grow flex flex-col justify-end">
-        <div>
-            <p className="text-xs font-semibold text-slate-400 mb-2">Pre-built Search Queries:</p>
-            <div className="space-y-2">
+      <div className="pt-2">
+        <button 
+            onClick={() => setShowResearch(!showResearch)}
+            className="w-full text-[10px] text-slate-500 hover:text-slate-300 transition uppercase font-bold tracking-widest text-center"
+        >
+            {showResearch ? 'Hide Intel' : 'Show Source Intelligence'}
+        </button>
+        
+        {showResearch && (
+            <div className="mt-4 space-y-2 animate-fade-in no-print">
                 <a
-                  href={searchUrl}
+                  href={`https://www.google.com/search?q=${encodeURIComponent(prospect.googleDorkQuery)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white py-2 px-3 rounded-md transition-colors text-sm font-semibold"
+                  className="w-full flex items-center justify-center space-x-2 bg-slate-800 hover:bg-slate-700 text-slate-300 py-2 px-3 rounded-md transition-colors text-xs font-bold border border-slate-600"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                    <path d="M9 9a2 2 0 114 0 2 2 0 01-4 0z" />
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a4 4 0 100 8 4 4 0 000-8z" clipRule="evenodd" />
-                  </svg>
-                  <span>Execute Search on LinkedIn</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                  <span>Infiltrate via Google Intel</span>
                 </a>
                  <a
-                  href={googleDorkUrl}
+                  href={`https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(prospect.linkedinSearchQuery)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center space-x-2 bg-slate-600 hover:bg-slate-700 text-white py-2 px-3 rounded-md transition-colors text-sm font-semibold"
+                  className="w-full flex items-center justify-center space-x-2 bg-slate-800/50 hover:bg-slate-800 text-slate-400 py-2 px-3 rounded-md transition-colors text-xs border border-slate-700"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                  </svg>
-                  <span>Google Dork Search</span>
+                  <span>View Social Footprint (LinkedIn)</span>
                 </a>
             </div>
-        </div>
+        )}
       </div>
     </div>
   );

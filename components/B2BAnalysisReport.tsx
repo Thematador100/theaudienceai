@@ -1,162 +1,115 @@
+
 "use client";
 
 import React, { Suspense, lazy } from 'react';
-import { AnalysisResult, Demographics, Psychographics, QuantitativeModel } from '../types';
+import { AnalysisResult, Demographics, Psychographics, QuantitativeModel, EngineeringWedge } from '../types';
 
 const DecisionDecompositionChart = lazy(() => import("./DecisionDecompositionChart"));
 const AngleUpliftHeatmap = lazy(() => import("./AngleUpliftHeatmap"));
-
 
 interface B2BAnalysisReportProps {
     analysis: AnalysisResult;
 }
 
-const DemographicsCard: React.FC<{ demographics: Demographics }> = ({ demographics }) => (
-    <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
-        <h4 className="font-bold text-blue-300">Inferred Demographics</h4>
-        <ul className="text-sm text-slate-300 space-y-2 mt-2">
-            <li><strong>Age Range:</strong> {demographics.ageRange}</li>
-            <li><strong>Est. Income Level:</strong> {demographics.incomeLevel}</li>
-            <li><strong>Common Locations:</strong> {demographics.commonLocations.join(', ')}</li>
-        </ul>
-    </div>
-);
-
-const PsychographicsCard: React.FC<{ psychographics: Psychographics }> = ({ psychographics }) => (
-     <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-700 space-y-4">
-        <h4 className="font-bold text-blue-300">Psychographics & Motivations</h4>
+const EngineeringWedgeCard: React.FC<{ wedge: EngineeringWedge }> = ({ wedge }) => (
+    <div className="bg-amber-900/10 border-2 border-amber-500/50 p-6 rounded-xl space-y-4">
+        <div className="flex items-center space-x-3">
+            <div className="bg-amber-500 p-2 rounded-lg text-black text-xl font-bold">🛠️</div>
+            <h3 className="text-2xl font-bold text-amber-400">Primary Engineering Wedge</h3>
+        </div>
         <div>
-            <h5 className="text-xs text-slate-400 uppercase font-semibold">Psychological Drivers:</h5>
-            <div className="space-y-2 mt-2">
-                {psychographics.motivations.map((m, i) => (
-                    <div key={i} className="bg-slate-950 p-3 rounded-lg border border-slate-800">
-                        <p className="font-bold text-blue-400 text-sm">{m.driver}</p>
-                        <p className="text-slate-400 text-xs mt-1">{m.description}</p>
-                        <p className="text-slate-300 text-xs mt-2 pt-2 border-t border-slate-700">
-                            <strong className="text-slate-400">Purchasing Implication:</strong> {m.purchasingImplication}
-                        </p>
-                    </div>
-                ))}
+            <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Tool Concept</h4>
+            <p className="text-slate-100 text-lg font-semibold">{wedge.toolConcept}</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            <div className="bg-slate-900 p-3 rounded-lg border border-slate-700">
+                <h4 className="text-[10px] font-bold text-amber-500 uppercase mb-1">Preeminence Value</h4>
+                <p className="text-slate-300 text-sm">{wedge.valueProp}</p>
+            </div>
+            <div className="bg-slate-900 p-3 rounded-lg border border-slate-700">
+                <h4 className="text-[10px] font-bold text-amber-500 uppercase mb-1">Demonstration of Power</h4>
+                <p className="text-slate-300 text-sm">{wedge.demonstrationOfPower}</p>
             </div>
         </div>
-         <div>
-            <h5 className="text-xs text-slate-400 uppercase font-semibold">Actionable Data Signals:</h5>
-            <ul className="list-disc list-inside text-sm text-slate-300 space-y-1 mt-2">
-                {psychographics.dataSignals.map(signal => <li key={signal}>{signal}</li>)}
-            </ul>
-        </div>
+        <p className="text-xs text-slate-500 italic mt-2">"Engineering as Marketing" replaces cold outreach by solving a piece of the prospect's problem before the first conversation.</p>
     </div>
 );
-
-const QuantitativeModelReport: React.FC<{ model: QuantitativeModel }> = ({ model }) => (
-    <div className="space-y-4">
-        <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
-            <h4 className="font-bold text-blue-300">Decision Score Formula</h4>
-            <pre className="text-blue-300 text-sm whitespace-pre-wrap font-mono bg-slate-950 p-3 rounded-md mt-2"><code>{model.decisionScoreFormula}</code></pre>
-        </div>
-        <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
-            <h4 className="font-bold text-blue-300">Variable Definitions</h4>
-            <div className="space-y-2 mt-2">
-                {model.variableDefinitions.map(v => (
-                    <div key={v.variable} className="text-xs">
-                        <code className="font-mono text-slate-300 bg-slate-800 p-1 rounded">{v.variable}</code>: <span className="text-slate-400">{v.definition}</span>
-                    </div>
-                ))}
-            </div>
-        </div>
-        <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
-            <h4 className="font-bold text-blue-300">Model Integrity (Property Tests)</h4>
-            <ul className="list-disc list-inside text-xs text-slate-400 space-y-1 mt-2">
-                {model.propertyTests.map(t => <li key={t.testName}><strong>{t.testName}:</strong> {t.description}</li>)}
-            </ul>
-        </div>
-        <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
-            <h4 className="font-bold text-blue-300">Experiment Plan</h4>
-            <p className="text-xs text-slate-400 mt-2"><strong>Hypothesis (H1):</strong> {model.experimentPlan.hypothesis}</p>
-            <p className="text-xs text-slate-400 mt-1"><strong>Test:</strong> {model.experimentPlan.test}</p>
-        </div>
-        <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
-            <h4 className="font-bold text-blue-300">Add to JSON (Lead Object)</h4>
-            <p className="text-xs text-slate-400 mt-2">{model.addToJson.description}</p>
-            <pre className="text-blue-300 text-xs whitespace-pre-wrap font-mono bg-slate-950 p-3 rounded-md mt-2"><code>{model.addToJson.jsonOutput}</code></pre>
-        </div>
-    </div>
-);
-
-
-const EmptyState: React.FC<{ message?: string }> = ({ message = "No data available" }) => {
-  return <div className="h-full grid place-items-center text-sm text-slate-500">{message}</div>;
-}
 
 const B2BAnalysisReport: React.FC<B2BAnalysisReportProps> = ({ analysis }) => {
     const { sharedProfile } = analysis;
-
-    const barData = (sharedProfile.dataVisualizationSuite?.decisionDecomposition ?? []).map(d => ({ 
-        label: d.label ?? "—", 
-        value: Number(d.value ?? 0) 
-    })).filter(d => Number.isFinite(d.value));
-
-    const heatData = (sharedProfile.dataVisualizationSuite?.angleUplift ?? []).map(c => ({
-        segment: c.segment ?? "Unknown",
-        angle: c.angle ?? "Unknown",
-        uplift: Number(c.uplift ?? 0)
-    })).filter(c => Number.isFinite(c.uplift));
+    const barData = (sharedProfile.dataVisualizationSuite?.decisionDecomposition ?? []).map(d => ({ label: d.label ?? "—", value: Number(d.value ?? 0) })).filter(d => Number.isFinite(d.value));
+    const heatData = (sharedProfile.dataVisualizationSuite?.angleUplift ?? []).map(c => ({ segment: c.segment ?? "Unknown", angle: c.angle ?? "Unknown", uplift: Number(c.uplift ?? 0) })).filter(c => Number.isFinite(c.uplift));
 
     return (
-        <div className="max-w-4xl mx-auto bg-slate-800/70 rounded-xl border border-blue-500/50 shadow-2xl p-6 animate-fade-in mb-12">
-            <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 text-center">
-                Ideal Customer Profile Analysis
-            </h2>
-            <p className="text-center text-slate-400 mt-1 mb-8">A synthesized profile of your 'Golden Customers'.</p>
-
-            <div className="space-y-8">
-                <div>
-                    <h3 className="text-lg font-semibold text-slate-200">Executive Summary</h3>
-                    <p className="text-slate-300 text-sm mt-2">{sharedProfile.summary}</p>
+        <div className="max-w-4xl mx-auto space-y-12 mb-12">
+            <div className="bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-8 animate-fade-in">
+                <div className="text-center">
+                    <h2 className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-slate-100 to-slate-400">
+                        Strategic Infiltration Brief
+                    </h2>
+                    <p className="text-slate-500 mt-2 uppercase tracking-widest text-sm font-bold">Jay Abraham Preeminence Protocol</p>
                 </div>
 
-                <div className="pt-6 border-t border-slate-700">
-                    <h3 className="text-lg font-semibold text-slate-200 mb-4">Quantitative Model & Core Hypothesis</h3>
-                    <QuantitativeModelReport model={sharedProfile.quantitativeModel} />
+                <div className="mt-10">
+                    <EngineeringWedgeCard wedge={sharedProfile.engineeringWedge} />
                 </div>
-                
-                 <div className="pt-6 border-t border-slate-700">
-                    <h3 className="text-lg font-semibold text-slate-200 mb-4">Data Visualizations</h3>
-                     <div className="space-y-6">
-                        <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
-                             <h4 className="font-bold text-blue-300 mb-2">Decision Decomposition</h4>
-                             <div className="w-full h-72 md:h-96">
-                                <Suspense fallback={<EmptyState message="Loading Chart..." />}>
-                                    {barData.length > 0 ? <DecisionDecompositionChart data={barData} /> : <EmptyState />}
-                                </Suspense>
-                             </div>
+
+                <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="md:col-span-2 space-y-6">
+                        <h3 className="text-xl font-bold text-slate-100">Executive Summary</h3>
+                        <p className="text-slate-300 leading-relaxed">{sharedProfile.summary}</p>
+                        
+                        <div className="pt-6">
+                            <h4 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">Psychological Drivers</h4>
+                            <div className="space-y-4">
+                                {sharedProfile.psychographics.motivations.map((m, i) => (
+                                    <div key={i} className="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                                        <p className="font-bold text-amber-400">{m.driver}</p>
+                                        <p className="text-slate-400 text-xs mt-1">{m.description}</p>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
-                        <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
-                             <h4 className="font-bold text-blue-300 mb-2">Angle Uplift by Emotion</h4>
-                             <div className="w-full h-72 md:h-96">
-                                <Suspense fallback={<EmptyState message="Loading Heatmap..." />}>
-                                     {heatData.length > 0 ? <AngleUpliftHeatmap data={heatData} /> : <EmptyState />}
-                                 </Suspense>
-                             </div>
+                    </div>
+
+                    <div className="space-y-6">
+                        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800">
+                            <h4 className="text-sm font-bold text-slate-100 mb-4">Target Geography</h4>
+                            <div className="flex flex-wrap gap-2">
+                                {sharedProfile.demographics.commonLocations.map(loc => (
+                                    <span key={loc} className="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded border border-slate-700">{loc}</span>
+                                ))}
+                            </div>
+                        </div>
+                        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800">
+                            <h4 className="text-sm font-bold text-slate-100 mb-4">Core Industries</h4>
+                            <ul className="text-xs text-slate-400 space-y-2">
+                                {sharedProfile.commonIndustries.map(ind => <li key={ind}>• {ind}</li>)}
+                            </ul>
                         </div>
                     </div>
                 </div>
+            </div>
 
-
-                <div className="pt-6 border-t border-slate-700 grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <DemographicsCard demographics={sharedProfile.demographics} />
-                    <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
-                         <h4 className="font-bold text-blue-300">Professional Profile</h4>
-                         <ul className="text-sm text-slate-300 space-y-2 mt-2">
-                             <li><strong>Industries:</strong> {sharedProfile.commonIndustries.join(', ')}</li>
-                             <li><strong>Job Functions:</strong> {sharedProfile.commonJobFunctions.join(', ')}</li>
-                             <li><strong>Company Sizes:</strong> {sharedProfile.commonCompanySizes.join(', ')}</li>
-                         </ul>
+            <div className="bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-8">
+                <h3 className="text-2xl font-bold text-slate-100 mb-8 text-center">Decision Intelligence Suite</h3>
+                <div className="space-y-12">
+                    <div className="bg-slate-950 p-6 rounded-xl border border-slate-800">
+                         <h4 className="text-sm font-bold text-amber-500 uppercase tracking-widest mb-6">Decision Decomposition (Factor Impact)</h4>
+                         <div className="w-full h-80">
+                            <Suspense fallback={<div className="animate-pulse bg-slate-800 h-full w-full rounded" />}>
+                                {barData.length > 0 ? <DecisionDecompositionChart data={barData} /> : <div className="flex items-center justify-center h-full text-slate-600">Insufficient Data for Visualization</div>}
+                            </Suspense>
+                         </div>
                     </div>
-                </div>
-                
-                <div className="pt-6 border-t border-slate-700">
-                     <PsychographicsCard psychographics={sharedProfile.psychographics} />
+                    <div className="bg-slate-950 p-6 rounded-xl border border-slate-800">
+                         <h4 className="text-sm font-bold text-amber-500 uppercase tracking-widest mb-6">Angle Uplift Heatmap (Emotional Infiltration)</h4>
+                         <div className="w-full h-80">
+                            <Suspense fallback={<div className="animate-pulse bg-slate-800 h-full w-full rounded" />}>
+                                 {heatData.length > 0 ? <AngleUpliftHeatmap data={heatData} /> : <div className="flex items-center justify-center h-full text-slate-600">Insufficient Data for Visualization</div>}
+                             </Suspense>
+                         </div>
+                    </div>
                 </div>
             </div>
         </div>

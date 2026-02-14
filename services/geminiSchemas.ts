@@ -1,7 +1,99 @@
 import { Type } from "@google/genai";
 
-// --- NEW QUANTITATIVE & PSYCHOLINGUISTIC SCHEMAS ---
-const quantitativeModelSchema = {
+// --- Basic Helpers ---
+export const engineeringWedgeSchema = {
+    type: Type.OBJECT,
+    properties: {
+        toolConcept: { type: Type.STRING },
+        valueProp: { type: Type.STRING },
+        demonstrationOfPower: { type: Type.STRING }
+    },
+    required: ['toolConcept', 'valueProp', 'demonstrationOfPower']
+};
+
+export const preeminenceProtocolSchema = {
+    type: Type.OBJECT,
+    properties: {
+        authorityAngle: { type: Type.STRING },
+        trustedAdvisorStrategy: { type: Type.STRING },
+        valueFirstMechanism: { type: Type.STRING }
+    },
+    required: ['authorityAngle', 'trustedAdvisorStrategy', 'valueFirstMechanism']
+};
+
+export const pricingTierSchema = {
+    type: Type.OBJECT,
+    properties: {
+        name: { type: Type.STRING },
+        pricePerMonth: { type: Type.STRING },
+        description: { type: Type.STRING },
+        features: { type: Type.ARRAY, items: { type: Type.STRING } }
+    },
+    required: ['name', 'pricePerMonth', 'description', 'features']
+};
+
+export const salesPitchAssetSchema = {
+    type: Type.OBJECT,
+    properties: {
+        pitchPersona: { type: Type.STRING },
+        pitchScript: { type: Type.STRING },
+        videoScenePrompt: { type: Type.STRING }
+    },
+    required: ['pitchPersona', 'pitchScript', 'videoScenePrompt']
+};
+
+export const psycholinguisticRoutingEngineSchema = {
+    type: Type.OBJECT,
+    properties: {
+        routingLogic: { type: Type.STRING },
+        heroVariants: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    angle: { type: Type.STRING },
+                    headline: { type: Type.STRING },
+                    adHook: { type: Type.STRING }
+                },
+                required: ['angle', 'headline', 'adHook']
+            }
+        }
+    },
+    required: ['routingLogic', 'heroVariants']
+};
+
+export const marketMindSchema = {
+    type: Type.OBJECT,
+    properties: {
+        dominantEmotionalDrivers: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    emotion: { type: Type.STRING },
+                    weight: { type: Type.NUMBER },
+                    rationale: { type: Type.STRING }
+                },
+                required: ['emotion', 'weight', 'rationale']
+            }
+        },
+        hotButtonKeywords: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    keyword: { type: Type.STRING },
+                    context: { type: Type.STRING }
+                },
+                required: ['keyword', 'context']
+            }
+        },
+        psycholinguisticRoutingEngine: psycholinguisticRoutingEngineSchema
+    },
+    required: ['dominantEmotionalDrivers', 'hotButtonKeywords', 'psycholinguisticRoutingEngine']
+};
+
+export const quantitativeModelSchema = {
     type: Type.OBJECT,
     properties: {
         decisionScoreFormula: { type: Type.STRING },
@@ -49,30 +141,28 @@ const quantitativeModelSchema = {
     required: ['decisionScoreFormula', 'variableDefinitions', 'propertyTests', 'experimentPlan', 'addToJson']
 };
 
-const dataVisualizationSuiteForQuantSchema = {
+export const dataVisualizationSuiteForQuantSchema = {
     type: Type.OBJECT,
     properties: {
         decisionDecomposition: {
             type: Type.ARRAY,
-            description: "Data for a bar chart showing the contribution of each factor to the decision score.",
             items: {
                 type: Type.OBJECT,
                 properties: {
-                    label: { type: Type.STRING, description: "The name of the factor (e.g., 'Credibility', 'Proof Velocity', 'Bloat Effect')." },
-                    value: { type: Type.NUMBER, description: "The contribution value of this factor." }
+                    label: { type: Type.STRING },
+                    value: { type: Type.NUMBER }
                 },
                 required: ['label', 'value']
             }
         },
         angleUplift: {
             type: Type.ARRAY,
-            description: "Data for a heatmap showing the effectiveness of different marketing angles on different emotional segments.",
             items: {
                 type: Type.OBJECT,
                 properties: {
-                    segment: { type: Type.STRING, description: "The emotional segment (e.g., 'Frustration', 'Anxiety')." },
-                    angle: { type: Type.STRING, description: "The marketing angle (e.g., 'Speed/Relief', 'Assurance/Safety')." },
-                    uplift: { type: Type.NUMBER, description: "The predicted uplift score for this combination." }
+                    segment: { type: Type.STRING },
+                    angle: { type: Type.STRING },
+                    uplift: { type: Type.NUMBER }
                 },
                 required: ['segment', 'angle', 'uplift']
             }
@@ -89,274 +179,362 @@ const dataVisualizationSuiteForQuantSchema = {
     required: ['decisionDecomposition', 'angleUplift', 'calibration']
 };
 
-const heroVariantSchema = {
+// --- B2B Analysis ---
+export const b2bAnalysisSchema = {
     type: Type.OBJECT,
     properties: {
-        angle: { type: Type.STRING },
-        headline: { type: Type.STRING },
-        adHook: { type: Type.STRING }
-    },
-    required: ['angle', 'headline', 'adHook']
-};
-
-const psycholinguisticRoutingEngineSchema = {
-    type: Type.OBJECT,
-    properties: {
-        routingLogic: { type: Type.STRING },
-        heroVariants: {
+        sharedProfile: {
+            type: Type.OBJECT,
+            properties: {
+                commonIndustries: { type: Type.ARRAY, items: { type: Type.STRING } },
+                commonJobFunctions: { type: Type.ARRAY, items: { type: Type.STRING } },
+                commonCompanySizes: { type: Type.ARRAY, items: { type: Type.STRING } },
+                inferredPainPoints: { type: Type.ARRAY, items: { type: Type.STRING } },
+                summary: { type: Type.STRING },
+                quantitativeModel: quantitativeModelSchema,
+                dataVisualizationSuite: dataVisualizationSuiteForQuantSchema,
+                demographics: {
+                    type: Type.OBJECT,
+                    properties: {
+                        ageRange: { type: Type.STRING },
+                        incomeLevel: { type: Type.STRING },
+                        commonLocations: { type: Type.ARRAY, items: { type: Type.STRING } }
+                    },
+                    required: ['ageRange', 'incomeLevel', 'commonLocations']
+                },
+                psychographics: {
+                    type: Type.OBJECT,
+                    properties: {
+                        interests: { type: Type.ARRAY, items: { type: Type.STRING } },
+                        motivations: {
+                            type: Type.ARRAY,
+                            items: {
+                                type: Type.OBJECT,
+                                properties: {
+                                    driver: { type: Type.STRING },
+                                    description: { type: Type.STRING },
+                                    purchasingImplication: { type: Type.STRING }
+                                },
+                                required: ['driver', 'description', 'purchasingImplication']
+                            }
+                        },
+                        onlineBehavior: { type: Type.ARRAY, items: { type: Type.STRING } },
+                        dataSignals: { type: Type.ARRAY, items: { type: Type.STRING } },
+                        buyingTriggers: {
+                            type: Type.ARRAY,
+                            items: {
+                                type: Type.OBJECT,
+                                properties: {
+                                    trigger: { type: Type.STRING },
+                                    implication: { type: Type.STRING }
+                                },
+                                required: ['trigger', 'implication']
+                            }
+                        }
+                    },
+                    required: ['interests', 'motivations', 'onlineBehavior', 'dataSignals', 'buyingTriggers']
+                },
+                engineeringWedge: engineeringWedgeSchema,
+                methodology: { type: Type.ARRAY, items: { type: Type.STRING } }
+            },
+            required: ['commonIndustries', 'commonJobFunctions', 'commonCompanySizes', 'inferredPainPoints', 'summary', 'quantitativeModel', 'dataVisualizationSuite', 'demographics', 'psychographics', 'engineeringWedge']
+        },
+        lookalikeProspects: {
             type: Type.ARRAY,
-            items: heroVariantSchema
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    fullName: { type: Type.STRING },
+                    jobTitle: { type: Type.STRING },
+                    companyName: { type: Type.STRING },
+                    rationale: { type: Type.STRING },
+                    demonstrationOfPower: { type: Type.STRING },
+                    linkedinSearchQuery: { type: Type.STRING },
+                    googleDorkQuery: { type: Type.STRING }
+                },
+                required: ['fullName', 'jobTitle', 'companyName', 'rationale', 'demonstrationOfPower', 'linkedinSearchQuery', 'googleDorkQuery']
+            }
         }
     },
-    required: ['routingLogic', 'heroVariants']
+    required: ['sharedProfile', 'lookalikeProspects']
 };
 
-
-// --- PSYCHOLINGUISTIC SCHEMA ---
-const marketMindSchema = {
-    type: Type.OBJECT,
-    description: "A deep psycholinguistic analysis of the target market based on analysis of public forums, social media, and reviews.",
-    properties: {
-        dominantEmotionalDrivers: {
-            type: Type.ARRAY,
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    emotion: { type: Type.STRING, description: "e.g., Fear, Greed, Anger, Hope" },
-                    weight: { type: Type.NUMBER, description: "Percentage weight of this emotion in the market conversation." },
-                    rationale: { type: Type.STRING, description: "Why this emotion is dominant." }
-                },
-                required: ['emotion', 'weight', 'rationale']
-            }
-        },
-        hotButtonKeywords: {
-            type: Type.ARRAY,
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    keyword: { type: Type.STRING },
-                    context: { type: Type.STRING, description: "The context in which this emotionally charged keyword is used by the market." }
-                },
-                required: ['keyword', 'context']
-            }
-        },
-        psycholinguisticRoutingEngine: psycholinguisticRoutingEngineSchema,
-    },
-    required: ['dominantEmotionalDrivers', 'hotButtonKeywords', 'psycholinguisticRoutingEngine']
-};
-
-
-// --- B2B SCHEMAS ---
-const b2bDemographicsSchema = {
-  type: Type.OBJECT,
-  properties: {
-    ageRange: { type: Type.STRING },
-    incomeLevel: { type: Type.STRING },
-    commonLocations: { type: Type.ARRAY, items: { type: Type.STRING } }
-  },
-  required: ['ageRange', 'incomeLevel', 'commonLocations']
-};
-
-const b2bPsychographicsSchema = {
-  type: Type.OBJECT,
-  properties: {
-    interests: { type: Type.ARRAY, items: { type: Type.STRING } },
-    motivations: {
-      type: Type.ARRAY,
-      items: {
-        type: Type.OBJECT,
-        properties: {
-            driver: { type: Type.STRING, description: "The core psychological driver, e.g., 'Fear of Missing Out (FOMO)', 'Desire for Control', 'Aspiration for Industry Leadership'." },
-            description: { type: Type.STRING, description: "A detailed explanation of how this driver manifests in the audience's behavior, language, and aspirations." },
-            purchasingImplication: { type: Type.STRING, description: "How this driver directly influences their purchasing decisions, what they value in a solution, and what kind of messaging resonates with them." }
-        },
-        required: ['driver', 'description', 'purchasingImplication']
-      }
-    },
-    onlineBehavior: { type: Type.ARRAY, items: { type: Type.STRING } },
-    dataSignals: { type: Type.ARRAY, items: { type: Type.STRING } },
-    buyingTriggers: {
-      type: Type.ARRAY,
-      items: {
-        type: Type.OBJECT,
-        properties: {
-          trigger: { type: Type.STRING },
-          implication: { type: Type.STRING }
-        },
-        required: ['trigger', 'implication']
-      }
-    }
-  },
-  required: ['interests', 'motivations', 'onlineBehavior', 'dataSignals', 'buyingTriggers']
-};
-
-const sharedProfileSchema = {
-    type: Type.OBJECT,
-    properties: {
-        commonIndustries: { type: Type.ARRAY, items: { type: Type.STRING } },
-        commonJobFunctions: { type: Type.ARRAY, items: { type: Type.STRING } },
-        commonCompanySizes: { type: Type.ARRAY, items: { type: Type.STRING } },
-        inferredPainPoints: { type: Type.ARRAY, items: { type: Type.STRING } },
-        summary: { type: Type.STRING },
-        quantitativeModel: quantitativeModelSchema,
-        dataVisualizationSuite: dataVisualizationSuiteForQuantSchema,
-        demographics: b2bDemographicsSchema,
-        psychographics: b2bPsychographicsSchema,
-        methodology: { type: Type.ARRAY, items: { type: Type.STRING }, description: "List of the specific analytical models and frameworks applied to arrive at the conclusions (e.g., 'Regression Analysis', 'Cluster Analysis (K-Means)', 'Bayesian Inference')." }
-    },
-    required: ['commonIndustries', 'commonJobFunctions', 'commonCompanySizes', 'inferredPainPoints', 'summary', 'quantitativeModel', 'dataVisualizationSuite', 'demographics', 'psychographics', 'methodology']
-};
-
-export const b2bAnalysisSchema = {
-  type: Type.OBJECT,
-  properties: {
-    sharedProfile: sharedProfileSchema,
-    lookalikeProspects: {
-      type: Type.ARRAY,
-      description: "A generated list of 8-12 new, specific, and plausible lookalike prospects.",
-      items: {
-        type: Type.OBJECT,
-        properties: {
-          fullName: { type: Type.STRING },
-          jobTitle: { type: Type.STRING },
-          companyName: { type: Type.STRING },
-          rationale: { type: Type.STRING },
-          linkedinSearchQuery: { type: Type.STRING },
-          googleDorkQuery: { type: Type.STRING, description: "A Google dork query to find more info on the prospect, targeting LinkedIn. e.g., 'site:linkedin.com/in \"John Doe\" \"Acme Corp\"'" }
-        },
-        required: ['fullName', 'jobTitle', 'companyName', 'rationale', 'linkedinSearchQuery', 'googleDorkQuery']
-      }
-    }
-  },
-  required: ['sharedProfile', 'lookalikeProspects']
-};
-
-const discoveryAudienceProperties = {
-    audienceName: { type: Type.STRING },
-    summary: { type: Type.STRING },
-    quantitativeModel: quantitativeModelSchema,
-    dataVisualizationSuite: dataVisualizationSuiteForQuantSchema,
-    demographics: b2bDemographicsSchema,
-    methodology: { type: Type.ARRAY, items: { type: Type.STRING }, description: "List of the specific analytical models and frameworks applied." },
-    marketSizeEstimate: { type: Type.STRING, description: "An estimate of the market size (e.g., TAM, SAM, SOM)."},
-    urgencyLevel: { type: Type.STRING, description: "The assessed urgency level of the market's problem ('High', 'Medium', or 'Low')."}
-};
-
+// --- Discovery ---
 export const b2bDiscoverySchema = {
     type: Type.ARRAY,
-    description: "A list of up to 5 distinct, high-potential B2B audience segments.",
     items: {
         type: Type.OBJECT,
         properties: {
-            ...discoveryAudienceProperties,
-            psychographics: b2bPsychographicsSchema,
-        },
-        required: ['audienceName', 'summary', 'quantitativeModel', 'dataVisualizationSuite', 'demographics', 'psychographics', 'methodology']
-    }
-};
-
-// --- B2C SCHEMAS ---
-
-const b2cPsychographicsSchema = {
-    type: Type.OBJECT,
-    properties: {
-        definingInterests: { type: Type.ARRAY, items: {type: Type.STRING}, description: "The core passions that define this consumer tribe."},
-        passionsAndHobbies: { type: Type.ARRAY, items: {type: Type.STRING}},
-        mediaConsumptionHabits: { type: Type.ARRAY, items: {type: Type.STRING}, description: "Specific podcasts, newsletters, social media accounts they follow."},
-        influencersTheyTrust: { type: Type.ARRAY, items: {type: Type.STRING}},
-        b2cBuyingTriggers: {
-             type: Type.ARRAY,
-            items: {
+            audienceName: { type: Type.STRING },
+            summary: { type: Type.STRING },
+            quantitativeModel: quantitativeModelSchema,
+            dataVisualizationSuite: dataVisualizationSuiteForQuantSchema,
+            demographics: {
                 type: Type.OBJECT,
                 properties: {
-                trigger: { type: Type.STRING, description: "Consumer-focused trigger, e.g., 'Life Event: New Parent', 'High Engagement on Niche Subreddit'." },
-                implication: { type: Type.STRING }
+                    ageRange: { type: Type.STRING },
+                    incomeLevel: { type: Type.STRING },
+                    commonLocations: { type: Type.ARRAY, items: { type: Type.STRING } }
                 },
-                required: ['trigger', 'implication']
-            }
-        }
-    },
-    required: ['definingInterests', 'passionsAndHobbies', 'mediaConsumptionHabits', 'influencersTheyTrust', 'b2cBuyingTriggers']
+                required: ['ageRange', 'incomeLevel', 'commonLocations']
+            },
+            psychographics: {
+                type: Type.OBJECT,
+                properties: {
+                    interests: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    motivations: {
+                        type: Type.ARRAY,
+                        items: {
+                            type: Type.OBJECT,
+                            properties: {
+                                driver: { type: Type.STRING },
+                                description: { type: Type.STRING },
+                                purchasingImplication: { type: Type.STRING }
+                            },
+                            required: ['driver', 'description', 'purchasingImplication']
+                        }
+                    },
+                    onlineBehavior: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    dataSignals: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    buyingTriggers: {
+                        type: Type.ARRAY,
+                        items: {
+                            type: Type.OBJECT,
+                            properties: {
+                                trigger: { type: Type.STRING },
+                                implication: { type: Type.STRING }
+                            },
+                            required: ['trigger', 'implication']
+                        }
+                    }
+                },
+                required: ['interests', 'motivations', 'onlineBehavior', 'dataSignals', 'buyingTriggers']
+            },
+            engineeringWedge: engineeringWedgeSchema,
+            methodology: { type: Type.ARRAY, items: { type: Type.STRING } },
+            marketSizeEstimate: { type: Type.STRING },
+            urgencyLevel: { type: Type.STRING }
+        },
+        required: ['audienceName', 'summary', 'quantitativeModel', 'dataVisualizationSuite', 'demographics', 'psychographics', 'engineeringWedge']
+    }
 };
-
 
 export const b2cDiscoverySchema = {
     type: Type.ARRAY,
-    description: "A list of up to 5 distinct, high-potential B2C audience segments (consumer tribes).",
     items: {
         type: Type.OBJECT,
         properties: {
-            ...discoveryAudienceProperties,
-            psychographics: b2cPsychographicsSchema,
+            audienceName: { type: Type.STRING },
+            summary: { type: Type.STRING },
+            quantitativeModel: quantitativeModelSchema,
+            dataVisualizationSuite: dataVisualizationSuiteForQuantSchema,
+            demographics: {
+                type: Type.OBJECT,
+                properties: {
+                    ageRange: { type: Type.STRING },
+                    incomeLevel: { type: Type.STRING },
+                    commonLocations: { type: Type.ARRAY, items: { type: Type.STRING } }
+                },
+                required: ['ageRange', 'incomeLevel', 'commonLocations']
+            },
+            psychographics: {
+                type: Type.OBJECT,
+                properties: {
+                    definingInterests: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    passionsAndHobbies: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    mediaConsumptionHabits: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    influencersTheyTrust: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    b2cBuyingTriggers: {
+                        type: Type.ARRAY,
+                        items: {
+                            type: Type.OBJECT,
+                            properties: {
+                                trigger: { type: Type.STRING },
+                                implication: { type: Type.STRING }
+                            },
+                            required: ['trigger', 'implication']
+                        }
+                    }
+                },
+                required: ['definingInterests', 'passionsAndHobbies', 'mediaConsumptionHabits', 'influencersTheyTrust', 'b2cBuyingTriggers']
+            },
+            engineeringWedge: engineeringWedgeSchema,
+            methodology: { type: Type.ARRAY, items: { type: Type.STRING } },
+            marketSizeEstimate: { type: Type.STRING },
+            urgencyLevel: { type: Type.STRING }
         },
-        required: ['audienceName', 'summary', 'quantitativeModel', 'dataVisualizationSuite', 'demographics', 'psychographics', 'methodology']
+        required: ['audienceName', 'summary', 'quantitativeModel', 'dataVisualizationSuite', 'demographics', 'psychographics', 'engineeringWedge']
     }
 };
 
-export const b2cDeconSchema = {
+// --- Monetization ---
+export const monetizationStrategySchema = {
     type: Type.OBJECT,
-    description: "A deconstruction of a B2C market based on a seed interest, generating the full market landscape.",
     properties: {
-        influentialBrands: { type: Type.ARRAY, items: { type: Type.STRING } },
-        competitorBrands: { type: Type.ARRAY, items: { type: Type.STRING }, description: "A list of competitor websites and/or social media profiles." },
-        definingInterests: { type: Type.ARRAY, items: { type: Type.STRING } },
-        customerPersonas: {
+        coreOpportunity: { type: Type.STRING },
+        productIdeas: {
             type: Type.ARRAY,
             items: {
                 type: Type.OBJECT,
                 properties: {
-                    name: { type: Type.STRING },
-                    description: { type: Type.STRING }
+                    ideaName: { type: Type.STRING },
+                    description: { type: Type.STRING },
+                    profitPotential: { type: Type.STRING },
+                    financialNarrative: { type: Type.STRING },
+                    aiLeveragePoint: { type: Type.STRING },
+                    pricingModel: {
+                        type: Type.OBJECT,
+                        properties: {
+                            tiers: { type: Type.ARRAY, items: pricingTierSchema },
+                            additionalCharges: { type: Type.STRING }
+                        },
+                        required: ['tiers']
+                    },
+                    monetizationPathways: { type: Type.ARRAY, items: { type: Type.STRING } }
                 },
-                required: ['name', 'description']
+                required: ['ideaName', 'description', 'profitPotential', 'financialNarrative', 'aiLeveragePoint', 'pricingModel', 'monetizationPathways']
             }
         },
-        b2cBuyingTriggers: {
+        go_to_market_strategy: { type: Type.ARRAY, items: { type: Type.STRING } },
+        leadSourceProtocol: {
             type: Type.ARRAY,
             items: {
                 type: Type.OBJECT,
                 properties: {
-                    trigger: { type: Type.STRING },
-                    implication: { type: Type.STRING }
+                    sourcePlatform: { type: Type.STRING },
+                    filteringCriteria: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    rationale: { type: Type.STRING }
                 },
-                required: ['trigger', 'implication']
+                required: ['sourcePlatform', 'filteringCriteria', 'rationale']
+            }
+        }
+    },
+    required: ['coreOpportunity', 'productIdeas', 'go_to_market_strategy', 'leadSourceProtocol']
+};
+
+// --- Playbooks ---
+export const clientAcquisitionEngineSchema = {
+    type: Type.OBJECT,
+    properties: {
+        tractionChannelAnalysis: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    channel: { type: Type.STRING },
+                    rationale: { type: Type.STRING }
+                },
+                required: ['channel', 'rationale']
             }
         },
-        marketMindAnalysis: marketMindSchema,
-        methodology: { type: Type.ARRAY, items: { type: Type.STRING }, description: "List of the specific analytical models and frameworks applied." }
+        dream100Protocol: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    targetDescription: { type: Type.STRING },
+                    rationale: { type: Type.STRING }
+                },
+                required: ['targetDescription', 'rationale']
+            }
+        },
+        strategicPartnershipProtocol: {
+            type: Type.OBJECT,
+            properties: {
+                idealPartnerProfile: { type: Type.STRING },
+                irresistibleOffer: { type: Type.STRING },
+                outreachAngle: { type: Type.STRING }
+            },
+            required: ['idealPartnerProfile', 'irresistibleOffer', 'outreachAngle']
+        },
+        aiAgentExecutionProtocol: {
+            type: Type.OBJECT,
+            properties: {
+                protocol: { type: Type.STRING },
+                rationale: { type: Type.STRING }
+            },
+            required: ['protocol', 'rationale']
+        }
     },
-    required: ['influentialBrands', 'competitorBrands', 'definingInterests', 'customerPersonas', 'b2cBuyingTriggers', 'marketMindAnalysis', 'methodology']
+    required: ['tractionChannelAnalysis', 'dream100Protocol', 'strategicPartnershipProtocol', 'aiAgentExecutionProtocol']
 };
 
-
-// --- STARVING CROWD SCHEMA ---
-const salesPitchAssetSchema = {
+export const b2bPlaybookSchema = {
     type: Type.OBJECT,
     properties: {
-        pitchPersona: { type: Type.STRING, description: "A congruent, AI-generated persona perfectly tailored to the offer and the target audience." },
-        pitchScript: { type: Type.STRING, description: "A complete, professionally written pitch script for a 60-90 second video or presentation." },
-        videoScenePrompt: { type: Type.STRING, description: "A detailed, machine-executable prompt for a text-to-video AI, describing the exact visuals, tone, and AI actor needed to bring the pitch to life." }
+        positioningStatement: { type: Type.STRING },
+        brandingPersona: { type: Type.STRING },
+        idealClientProfile: { type: Type.ARRAY, items: { type: Type.STRING } },
+        irresistibleOffer: {
+            type: Type.OBJECT,
+            properties: {
+                offerName: { type: Type.STRING },
+                pricePoint: { type: Type.STRING },
+                components: { type: Type.ARRAY, items: { type: Type.STRING } },
+                salesPitchAsset: salesPitchAssetSchema
+            },
+            required: ['offerName', 'pricePoint', 'components', 'salesPitchAsset']
+        },
+        marketingFunnel: { type: Type.ARRAY, items: { type: Type.STRING } },
+        engineeringWedge: engineeringWedgeSchema,
+        preeminenceProtocol: preeminenceProtocolSchema,
+        searchAndAcquisitionProtocol: {
+            type: Type.OBJECT,
+            properties: {
+                alphaSignal: { type: Type.STRING },
+                leveragePoint: { type: Type.STRING },
+                protocolSteps: { type: Type.ARRAY, items: { type: Type.STRING } }
+            },
+            required: ['alphaSignal', 'leveragePoint', 'protocolSteps']
+        },
+        clientAcquisitionEngine: clientAcquisitionEngineSchema,
+        finalWisdom: { type: Type.STRING }
     },
-    required: ['pitchPersona', 'pitchScript', 'videoScenePrompt']
+    required: ['positioningStatement', 'brandingPersona', 'idealClientProfile', 'irresistibleOffer', 'marketingFunnel', 'engineeringWedge', 'preeminenceProtocol', 'searchAndAcquisitionProtocol', 'clientAcquisitionEngine', 'finalWisdom']
 };
 
-const gauntletChecklistSchema = {
+export const b2cPlaybookSchema = {
     type: Type.OBJECT,
     properties: {
-        isAspirin: { type: Type.BOOLEAN },
-        isStarvingCrowd: { type: Type.BOOLEAN },
-        isBigEnough: { type: Type.BOOLEAN },
-        isReachable: { type: Type.BOOLEAN },
-        isUrgent: { type: Type.BOOLEAN },
-        canSellHighPrice: { type: Type.BOOLEAN },
-        hasBackEnd: { type: Type.BOOLEAN },
-        isTollbooth: { type: Type.BOOLEAN },
-        isUnique: { type: Type.BOOLEAN },
-        isGrowing: { type: Type.BOOLEAN },
+        positioningStatement: { type: Type.STRING },
+        brandingPersona: { type: Type.STRING },
+        idealClientProfile: { type: Type.ARRAY, items: { type: Type.STRING } },
+        irresistibleOffer: {
+            type: Type.OBJECT,
+            properties: {
+                offerName: { type: Type.STRING },
+                pricePoint: { type: Type.STRING },
+                components: { type: Type.ARRAY, items: { type: Type.STRING } },
+                salesPitchAsset: salesPitchAssetSchema
+            },
+            required: ['offerName', 'pricePoint', 'components', 'salesPitchAsset']
+        },
+        marketingFunnel: { type: Type.ARRAY, items: { type: Type.STRING } },
+        engineeringWedge: engineeringWedgeSchema,
+        preeminenceProtocol: preeminenceProtocolSchema,
+        asymmetricWedgeStrategy: {
+            type: Type.OBJECT,
+            properties: {
+                targetMicroTribe: { type: Type.STRING },
+                asymmetricWedge: {
+                    type: Type.OBJECT,
+                    properties: {
+                        wedgeType: { type: Type.STRING },
+                        idea: { type: Type.STRING },
+                        rationale: { type: Type.STRING }
+                    },
+                    required: ['wedgeType', 'idea', 'rationale']
+                },
+                infiltrationPlan: { type: Type.ARRAY, items: { type: Type.STRING } }
+            },
+            required: ['targetMicroTribe', 'asymmetricWedge', 'infiltrationPlan']
+        },
+        finalWisdom: { type: Type.STRING }
     },
-    required: ['isAspirin', 'isStarvingCrowd', 'isBigEnough', 'isReachable', 'isUrgent', 'canSellHighPrice', 'hasBackEnd', 'isTollbooth', 'isUnique', 'isGrowing']
+    required: ['positioningStatement', 'brandingPersona', 'idealClientProfile', 'irresistibleOffer', 'marketingFunnel', 'engineeringWedge', 'preeminenceProtocol', 'asymmetricWedgeStrategy', 'finalWisdom']
 };
 
+// --- Opportunity Brief ---
 export const opportunityBriefSchema = {
     type: Type.OBJECT,
     properties: {
@@ -365,7 +543,22 @@ export const opportunityBriefSchema = {
             properties: {
                 passes: { type: Type.BOOLEAN },
                 summary: { type: Type.STRING },
-                checklist: gauntletChecklistSchema
+                checklist: {
+                    type: Type.OBJECT,
+                    properties: {
+                        isAspirin: { type: Type.BOOLEAN },
+                        isStarvingCrowd: { type: Type.BOOLEAN },
+                        isBigEnough: { type: Type.BOOLEAN },
+                        isReachable: { type: Type.BOOLEAN },
+                        isUrgent: { type: Type.BOOLEAN },
+                        canSellHighPrice: { type: Type.BOOLEAN },
+                        hasBackEnd: { type: Type.BOOLEAN },
+                        isTollbooth: { type: Type.BOOLEAN },
+                        isUnique: { type: Type.BOOLEAN },
+                        isGrowing: { type: Type.BOOLEAN },
+                    },
+                    required: ['isAspirin', 'isStarvingCrowd', 'isBigEnough', 'isReachable', 'isUrgent', 'canSellHighPrice', 'hasBackEnd', 'isTollbooth', 'isUnique', 'isGrowing']
+                }
             },
             required: ['passes', 'summary', 'checklist']
         },
@@ -393,7 +586,6 @@ export const opportunityBriefSchema = {
                 irresistibleOffer: { type: Type.STRING },
                 resultsInAdvanceMechanism: {
                     type: Type.OBJECT,
-                    description: "A free, high-value micro-tool or demo that gives the prospect an immediate taste of the solution's power to build instant credibility.",
                     properties: {
                         name: { type: Type.STRING },
                         description: { type: Type.STRING }
@@ -402,10 +594,9 @@ export const opportunityBriefSchema = {
                 },
                 aiAutomationProtocol: {
                     type: Type.OBJECT,
-                    description: "A plan for how to use AI to automate the delivery of the full, paid solution.",
                     properties: {
-                        protocol: { type: Type.STRING, description: "The steps to automate the service." },
-                        rationale: { type: Type.STRING, description: "Why this automation creates a competitive advantage." }
+                        protocol: { type: Type.STRING },
+                        rationale: { type: Type.STRING }
                     },
                     required: ['protocol', 'rationale']
                 },
@@ -423,21 +614,19 @@ export const opportunityBriefSchema = {
         },
         asymmetricJVProtocol: {
             type: Type.OBJECT,
-            description: "A counterintuitive, value-laden strategy for securing Joint Venture partners.",
             properties: {
-                idealPartnerProfile: { type: Type.STRING, description: "Who to partner with that nobody else is thinking of." },
-                valueProposition: { type: Type.STRING, description: "The irresistible value proposition for the partner." },
-                outreachAngle: { type: Type.STRING, description: "The exact, non-obvious way to approach them." }
+                idealPartnerProfile: { type: Type.STRING },
+                valueProposition: { type: Type.STRING },
+                outreachAngle: { type: Type.STRING }
             },
             required: ['idealPartnerProfile', 'valueProposition', 'outreachAngle']
         },
         businessInABoxAngle: {
             type: Type.OBJECT,
-            description: "A strategy for packaging and selling this entire opportunity brief as a product ('selling the shovel').",
             properties: {
-                opportunityName: { type: Type.STRING, description: "A catchy name for this 'business in a box'." },
-                targetBuyer: { type: Type.STRING, description: "Who would buy this packaged opportunity." },
-                salesPitch: { type: Type.STRING, description: "The core sales pitch to sell this business model." }
+                opportunityName: { type: Type.STRING },
+                targetBuyer: { type: Type.STRING },
+                salesPitch: { type: Type.STRING }
             },
             required: ['opportunityName', 'targetBuyer', 'salesPitch']
         },
@@ -453,828 +642,70 @@ export const opportunityBriefSchema = {
         dataVisualizationSuite: dataVisualizationSuiteForQuantSchema,
         urgencyTriggers: { type: Type.ARRAY, items: { type: Type.STRING } },
         marketMindAnalysis: marketMindSchema,
-        methodology: { type: Type.ARRAY, items: { type: Type.STRING }, description: "List of the specific analytical models and frameworks applied." },
-        marketSizeEstimate: { type: Type.STRING, description: "An estimate of the market size (e.g., TAM, SAM, SOM)."},
-        urgencyLevel: { type: Type.STRING, description: "The assessed urgency level of the market's problem ('High', 'Medium', or 'Low')."}
-    },
-    required: ['gauntletVerdict', 'starvingCrowd', 'aspirinProblem', 'aiPoweredSolution', 'fastestPathToCash', 'asymmetricJVProtocol', 'businessInABoxAngle', 'mentalModelApplicable', 'quantitativeModel', 'dataVisualizationSuite', 'marketMindAnalysis', 'methodology']
-};
-
-// --- COMPETITIVE DISPLACEMENT SCHEMA ---
-export const competitiveDisplacementSchema = {
-    type: Type.OBJECT,
-    properties: {
-        trafficAnalysis: {
-            type: Type.OBJECT,
-            properties: {
-                marketPosition: { type: Type.STRING },
-                supportingSignals: { type: Type.ARRAY, items: { type: Type.STRING } }
-            },
-            required: ['marketPosition', 'supportingSignals']
-        },
-        aiPoweredWedge: {
-            type: Type.OBJECT,
-            properties: {
-                blindSpot: { type: Type.STRING },
-                wedgeIdea: { type: Type.STRING },
-                wedgeDescription: { type: Type.STRING }
-            },
-            required: ['blindSpot', 'wedgeIdea', 'wedgeDescription']
-        },
-        outreachCopy: {
-            type: Type.OBJECT,
-            properties: {
-                subjectLine: { type: Type.STRING },
-                body: { type: Type.STRING, description: "The body of the outreach email." },
-                rvmScript: { type: Type.STRING, description: "A concise, under 30-second Ringless Voicemail script." },
-                textMessage: { type: Type.STRING, description: "A short, non-spammy text message to follow up." }
-            },
-            required: ['subjectLine', 'body', 'rvmScript', 'textMessage']
-        },
-        quantitativeModel: quantitativeModelSchema,
-        dataVisualizationSuite: dataVisualizationSuiteForQuantSchema,
-        marketMindAnalysis: marketMindSchema,
-        methodology: { type: Type.ARRAY, items: { type: Type.STRING }, description: "List of the specific analytical models and frameworks applied." },
-        marketSizeEstimate: { type: Type.STRING, description: "An estimate of the competitor's market size (e.g., TAM, SAM, SOM)."},
-    },
-    required: ['trafficAnalysis', 'aiPoweredWedge', 'outreachCopy', 'quantitativeModel', 'dataVisualizationSuite', 'marketMindAnalysis', 'methodology']
-};
-
-export const videoStrategySchema = {
-    type: Type.OBJECT,
-    properties: {
-        script: {
-            type: Type.ARRAY,
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    scene: { type: Type.NUMBER },
-                    visual: { type: Type.STRING },
-                    voiceover: { type: Type.STRING }
-                },
-                required: ['scene', 'visual', 'voiceover']
-            }
-        },
-        videoGenerationPrompt: { type: Type.STRING, description: "A single, powerful prompt for a text-to-video AI model to generate the visuals." },
-        distributionStrategy: { type: Type.STRING, description: "A concise plan for how to use this video as a high-leverage wedge."}
-    },
-    required: ['script', 'videoGenerationPrompt', 'distributionStrategy']
-};
-
-// --- AI VENTURE ARCHITECT SCHEMA ---
-export const aiVentureBlueprintSchema = {
-    type: Type.OBJECT,
-    properties: {
-        validatedOpportunity: {
-            type: Type.OBJECT,
-            properties: {
-                starvingCrowd: { type: Type.STRING },
-                aspirinProblem: { type: Type.STRING },
-                coreValueProposition: { type: Type.STRING }
-            },
-            required: ['starvingCrowd', 'aspirinProblem', 'coreValueProposition']
-        },
-        resultsInAdvanceTool: {
-            type: Type.OBJECT,
-            properties: {
-                toolName: { type: Type.STRING },
-                description: { type: Type.STRING },
-                dataAssetFilename: { type: Type.STRING, description: "A descriptive filename for the data asset, e.g., 'sports_predictions.json' or 'real_estate_comps.json'. It MUST NOT be a generic name like 'data.json' or 'mockData.json'." },
-                dataAsset: { type: Type.STRING, description: "CRITICAL: The complete JSON data content. This data MUST be realistic, specific, and plausible, containing multiple data points directly relevant to the tool's function. It must NOT be generic placeholder data." }
-            },
-            required: ['toolName', 'description', 'dataAssetFilename', 'dataAsset']
-        },
-        dataFeasibilityAnalysis: {
-            type: Type.OBJECT,
-            properties: {
-                feasibilityScore: { type: Type.STRING, description: "'High', 'Medium', 'Low', or 'Very Low'" },
-                rationale: { type: Type.STRING },
-                potentialSources: {
-                    type: Type.ARRAY,
-                    items: {
-                        type: Type.OBJECT,
-                        properties: {
-                            name: { type: Type.STRING },
-                            type: { type: Type.STRING, description: "'API', 'Web Scraping', or 'Public Dataset'" },
-                            notes: { type: Type.STRING }
-                        },
-                        required: ['name', 'type', 'notes']
-                    }
-                },
-                recommendation: { type: Type.STRING }
-            },
-            required: ['feasibilityScore', 'rationale', 'potentialSources', 'recommendation']
-        },
-        leadCaptureMechanism: {
-            type: Type.OBJECT,
-            properties: {
-                strategy: { type: Type.STRING, description: "The strategy behind capturing the lead (e.g., 'Gate the full results')." },
-                implementation: { type: Type.STRING, description: "Instructions for how the user can connect the form to a service like a webhook or form handler." }
-            },
-            required: ['strategy', 'implementation']
-        },
-        aiSalesAgent: {
-            type: Type.OBJECT,
-            properties: {
-                persona: { type: Type.STRING, description: "The persona of the AI agent (e.g., 'Helpful expert in the style of Dan Kennedy')." },
-                triggerLogic: { type: Type.STRING, description: "When and how the agent should appear." },
-                openingScript: { type: Type.STRING, description: "The first thing the agent says." },
-                knowledgeBasePrompt: { type: Type.STRING, description: "The core system prompt that defines the agent's 'brain'." }
-            },
-            required: ['persona', 'triggerLogic', 'openingScript', 'knowledgeBasePrompt']
-        },
-        backendInstructions: {
-            type: Type.OBJECT,
-            properties: {
-                language: { type: Type.STRING, description: "e.g., 'Node.js'" },
-                filePath: { type: Type.STRING, description: "e.g., '/api/chat.js'" },
-                code: { type: Type.STRING, description: "The complete, secure backend code for a Vercel Serverless Function." },
-                deploymentSteps: { type: Type.ARRAY, items: { type: Type.STRING }, description: "Step-by-step instructions to deploy." }
-            },
-            required: ['language', 'filePath', 'code', 'deploymentSteps']
-        },
-        monetizationModel: {
-            type: Type.OBJECT,
-            properties: {
-                fullSolutionName: { type: Type.STRING },
-                description: { type: Type.STRING }
-            },
-            required: ['fullSolutionName', 'description']
-        },
-        ultimatePrompt: { type: Type.STRING, description: "The ultimate prompt to build the front-end of the micro-tool. This MUST include instructions to fetch and use the specific dataAssetFilename generated, and it MUST incorporate a sophisticated 3-step conversion funnel (Hook, Gate, Upsell) with psychological triggers like urgency and a powerful offer stack." },
         methodology: { type: Type.ARRAY, items: { type: Type.STRING } }
     },
-    required: ['validatedOpportunity', 'resultsInAdvanceTool', 'dataFeasibilityAnalysis', 'leadCaptureMechanism', 'aiSalesAgent', 'backendInstructions', 'monetizationModel', 'ultimatePrompt', 'methodology']
+    required: ['gauntletVerdict', 'starvingCrowd', 'aspirinProblem', 'aiPoweredSolution', 'fastestPathToCash', 'asymmetricJVProtocol', 'businessInABoxAngle', 'mentalModelApplicable', 'quantitativeModel', 'dataVisualizationSuite', 'marketMindAnalysis']
 };
 
-
-// --- AI CODE FOUNDRY SCHEMA ---
-export const aiCodeSchema = {
-    type: Type.OBJECT,
-    properties: {
-        generatedCode: { type: Type.STRING, description: "The complete, self-contained, single-file HTML code with embedded CSS and JavaScript for the functional web application." }
-    },
-    required: ['generatedCode']
+// --- Scored Prospects ---
+export const scoredProspectsSchema = {
+    type: Type.ARRAY,
+    items: {
+        type: Type.OBJECT,
+        properties: {
+            prospectInfo: { type: Type.STRING },
+            fitScore: { type: Type.NUMBER },
+            rationale: { type: Type.STRING }
+        },
+        required: ['prospectInfo', 'fitScore', 'rationale']
+    }
 };
 
-// --- IMAGE FOUNDRY SCHEMA ---
-export const imageFoundrySchema = {
-    type: Type.OBJECT,
-    properties: {
-        images: {
-            type: Type.ARRAY,
-            items: { type: Type.STRING, description: "A base64 encoded string of the generated image." }
-        }
-    },
-    required: ['images']
-};
-
-// --- AI SALES CO-PILOT SCHEMA ---
-export const salesCopilotSchema = {
-    type: Type.OBJECT,
-    properties: {
-        suggestedResponse: { type: Type.STRING },
-        psychologicalTactic: { type: Type.STRING }
-    },
-    required: ['suggestedResponse', 'psychologicalTactic']
-};
-
-// --- SOVEREIGN ENGINE SCHEMA ---
-export const sovereignEngineSchema = {
-    type: Type.OBJECT,
-    properties: {
-        workflowSummary: { type: Type.STRING },
-        executionLog: {
-            type: Type.ARRAY,
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    step: { type: Type.NUMBER },
-                    action: { type: Type.STRING },
-                    status: { type: Type.STRING, description: "'Completed', 'Skipped', 'Failed'" }
-                },
-                required: ['step', 'action', 'status']
-            }
-        },
-        finalOutput: {
-            type: Type.ARRAY,
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    assetName: { type: Type.STRING },
-                    content: { type: Type.STRING }
-                },
-                required: ['assetName', 'content']
-            }
-        }
-    },
-    required: ['workflowSummary', 'executionLog', 'finalOutput']
-};
-
-
-// --- AI VIDEO FOUNDRY SCHEMA ---
-export const aiVideoFoundrySchema = {
-    type: Type.OBJECT,
-    properties: {
-        title: { type: Type.STRING, description: "A compelling title for the video." },
-        directorsCut: {
-            type: Type.ARRAY,
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    scene: { type: Type.NUMBER },
-                    script: { type: Type.STRING, description: "The portion of the script for this scene." },
-                    visualPrompts: {
-                        type: Type.ARRAY,
-                        items: {
-                            type: Type.OBJECT,
-                            properties: {
-                                type: { type: Type.STRING, description: "'Stock Footage' or 'Generative AI'" },
-                                prompt: { type: Type.STRING, description: "The detailed prompt for finding stock footage or generating an AI image/video clip." }
-                            },
-                            required: ['type', 'prompt']
-                        }
-                    },
-                    voiceoverScript: { type: Type.STRING, description: "The text for the text-to-speech engine for this scene." },
-                    musicCue: { type: Type.STRING, description: "Description of the background music for this scene." },
-                    overlayText: { type: Type.STRING, description: "Any text to be overlaid on the screen during this scene." }
-                },
-                required: ['scene', 'script', 'visualPrompts', 'voiceoverScript', 'musicCue', 'overlayText']
-            }
-        },
-        technicalImplementation: {
-            type: Type.OBJECT,
-            properties: {
-                techStack: {
-                    type: Type.ARRAY,
-                    items: {
-                        type: Type.OBJECT,
-                        properties: {
-                            name: { type: Type.STRING, description: "e.g., 'FFmpeg.wasm', 'React'" },
-                            rationale: { type: Type.STRING }
-                        },
-                        required: ['name', 'rationale']
-                    }
-                },
-                architecture: { type: Type.ARRAY, items: { type: Type.STRING }, description: "Step-by-step engineering plan to build the video assembly tool." }
-            },
-            required: ['techStack', 'architecture']
-        },
-        saasMonetizationModel: {
-            type: Type.OBJECT,
-            properties: {
-                pricingTiers: {
-                    type: Type.ARRAY,
-                    items: {
-                        type: Type.OBJECT,
-                        properties: {
-                            name: { type: Type.STRING },
-                            price: { type: Type.STRING },
-                            description: { type: Type.STRING }
-                        },
-                        required: ['name', 'price', 'description']
-                    }
-                },
-                go_to_market_strategy: { type: Type.ARRAY, items: { type: Type.STRING } }
-            },
-            required: ['pricingTiers', 'go_to_market_strategy']
-        }
-    },
-    required: ['title', 'directorsCut', 'technicalImplementation', 'saasMonetizationModel']
-};
-
-
-// --- ALPHA ACQUISITION SCHEMA ---
-export const alphaAcquisitionSchema = {
-    type: Type.OBJECT,
-    properties: {
-        channelPartnershipProtocol: {
-            type: Type.OBJECT,
-            properties: {
-                idealPartnerProfile: { type: Type.STRING },
-                aiPoweredSearchQueries: { type: Type.ARRAY, items: { type: Type.STRING } },
-                irresistiblePartnershipOffer: { type: Type.STRING }
-            },
-            required: ['idealPartnerProfile', 'aiPoweredSearchQueries', 'irresistiblePartnershipOffer']
-        },
-        buyingTriggerProtocol: {
-            type: Type.ARRAY,
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    triggerEvent: { type: Type.STRING },
-                    signalIntelligence: { type: Type.STRING },
-                    strategicApproach: { type: Type.STRING }
-                },
-                required: ['triggerEvent', 'signalIntelligence', 'strategicApproach']
-            }
-        }
-    },
-    required: ['channelPartnershipProtocol', 'buyingTriggerProtocol']
-};
-
-// --- CLIENT ACQUISITION ENGINE SCHEMA ---
-const clientAcquisitionEngineSchema = {
-    type: Type.OBJECT,
-    properties: {
-        tractionChannelAnalysis: {
-            type: Type.ARRAY,
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    channel: { type: Type.STRING, description: "A channel from Gabriel Weinberg's 'Traction'." },
-                    rationale: { type: Type.STRING, description: "Why this channel is a top priority for this specific offer." }
-                },
-                required: ['channel', 'rationale']
-            }
-        },
-        dream100Protocol: {
-            type: Type.ARRAY,
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    targetDescription: { type: Type.STRING, description: "A description of a 'Dream 100' target (e.g., an association, influencer, or company)." },
-                    rationale: { type: Type.STRING, description: "Why they are a perfect 'Dream 100' target." }
-                },
-                required: ['targetDescription', 'rationale']
-            }
-        },
-        strategicPartnershipProtocol: {
-            type: Type.OBJECT,
-            properties: {
-                idealPartnerProfile: { type: Type.STRING, description: "Who to partner with to get access to their audience." },
-                irresistibleOffer: { type: Type.STRING, description: "The 'Engineering as Marketing' or value-add offer for the partner." },
-                outreachAngle: { type: Type.STRING, description: "The exact, non-obvious way to approach them." }
-            },
-            required: ['idealPartnerProfile', 'irresistibleOffer', 'outreachAngle']
-        },
-        aiAgentExecutionProtocol: {
-            type: Type.OBJECT,
-            properties: {
-                protocol: { type: Type.STRING, description: "The specific mission brief for the multi-agent team to execute this acquisition strategy 24/7." },
-                rationale: { type: Type.STRING, description: "Why this automated approach is effective." },
-            },
-            required: ['protocol', 'rationale'],
-        },
-    },
-    required: ['tractionChannelAnalysis', 'dream100Protocol', 'strategicPartnershipProtocol', 'aiAgentExecutionProtocol'],
-};
-
-
-// --- UNFAIR ADVANTAGE SALES PROTOCOL SCHEMA ---
-const unfairAdvantageSalesProtocolSchema = {
-    type: Type.OBJECT,
-    properties: {
-        agoraAngle: {
-            type: Type.OBJECT,
-            properties: {
-                marketSophisticationLevel: { type: Type.STRING },
-                headlineAndHook: { type: Type.STRING },
-                coreBodyCopyAngle: { type: Type.STRING }
-            },
-            required: ['marketSophisticationLevel', 'headlineAndHook', 'coreBodyCopyAngle']
-        },
-        belfortStraightLine: {
-            type: Type.OBJECT,
-            properties: {
-                openingScript: { type: Type.STRING },
-                intelligenceGatheringQuestions: { type: Type.ARRAY, items: { type: Type.STRING } },
-                transitionToPresentation: { type: Type.STRING }
-            },
-            required: ['openingScript', 'intelligenceGatheringQuestions', 'transitionToPresentation']
-        },
-        fladlienOfferStack: {
-            type: Type.OBJECT,
-            properties: {
-                coreOffer: { type: Type.STRING },
-                premiumBonuses: {
-                    type: Type.ARRAY,
-                    items: {
-                        type: Type.OBJECT,
-                        properties: {
-                            name: { type: Type.STRING },
-                            value: { type: Type.STRING }
-                        },
-                        required: ['name', 'value']
-                    }
-                },
-                riskReversal: { type: Type.STRING },
-                urgencyDriver: { type: Type.STRING }
-            },
-            required: ['coreOffer', 'premiumBonuses', 'riskReversal', 'urgencyDriver']
-        },
-        bleedingNeckQualification: {
-            type: Type.OBJECT,
-            properties: {
-                filterQuestions: { type: Type.ARRAY, items: { type: Type.STRING } },
-                rationale: { type: Type.STRING }
-            },
-            required: ['filterQuestions', 'rationale']
-        }
-    },
-    required: ['agoraAngle', 'belfortStraightLine', 'fladlienOfferStack', 'bleedingNeckQualification']
-};
-
-
-// --- DOMINANCE BLUEPRINT & REAL ESTATE ALPHA SHARED SCHEMAS ---
-const valuationMultiplierSchema = {
-    type: Type.OBJECT,
-    properties: {
-        title: { type: Type.STRING },
-        multipleExpansionEvent: { type: Type.STRING },
-        valuationImpactAnalysis: {
-            type: Type.OBJECT,
-            properties: {
-                baseMultiple: { type: Type.STRING },
-                premiumMultiples: {
-                    type: Type.ARRAY,
-                    items: {
-                        type: Type.OBJECT,
-                        properties: {
-                            name: { type: Type.STRING },
-                            value: { type: Type.STRING },
-                            rationale: { type: Type.STRING }
-                        },
-                        required: ['name', 'value', 'rationale']
-                    }
-                },
-                finalMultipleRange: { type: Type.STRING },
-                exampleValuation: { type: Type.STRING }
-            },
-            required: ['baseMultiple', 'premiumMultiples', 'finalMultipleRange', 'exampleValuation']
-        }
-    },
-    required: ['title', 'multipleExpansionEvent', 'valuationImpactAnalysis']
-};
-
-const proprietaryAiSymbiosisSchema = {
-    type: Type.OBJECT,
-    properties: {
-        title: { type: Type.STRING },
-        aiAdvancementCore: {
-            type: Type.OBJECT,
-            properties: {
-                description: { type: Type.STRING },
-                teamComposition: { type: Type.ARRAY, items: { type: Type.STRING } },
-                mission: { type: Type.STRING, description: "The core mission of the 'skunkworks' team." }
-            },
-            required: ['description', 'teamComposition', 'mission']
-        },
-        weaponizedMethodologies: {
-            type: Type.ARRAY,
-            description: "Examples of proprietary tools that give human 'SWAT teams' an advantage.",
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    vertical: { type: Type.STRING, description: "e.g., AWS, Salesforce, or a domain relevant to the business." },
-                    toolName: { type: Type.STRING, description: "e.g., 'ChimeraAWS Auditor'" },
-                    description: { type: Type.STRING, description: "How the tool works." },
-                    impact: { type: Type.STRING, description: "The measurable impact on efficiency, quality, or competitive advantage." }
-                },
-                required: ['vertical', 'toolName', 'description', 'impact']
-            }
-        },
-        talentAcademyTransformation: {
-            type: Type.OBJECT,
-            properties: {
-                description: { type: Type.STRING },
-                aiTutorsAndSimulators: {
-                    type: Type.OBJECT,
-                    properties: {
-                        name: { type: Type.STRING, description: "e.g., 'Simulated CEO'" },
-                        description: { type: Type.STRING }
-                    },
-                    required: ['name', 'description']
-                },
-                aiPoweredVetting: { type: Type.STRING },
-                impact: { type: Type.STRING }
-            },
-            required: ['description', 'aiTutorsAndSimulators', 'aiPoweredVetting', 'impact']
-        },
-        aiOnlyProducts: {
-            type: Type.OBJECT,
-            properties: {
-                dataMoatStrategy: { type: Type.STRING },
-                exampleProduct: {
-                    type: Type.OBJECT,
-                    properties: {
-                        name: { type: Type.STRING, description: "e.g., 'The ChimeraIntel CIO Report'" },
-                        description: { type: Type.STRING },
-                        impact: { type: Type.STRING, description: "The impact this new product has on the business (e.g., new revenue stream)." }
-                    },
-                    required: ['name', 'description', 'impact']
-                }
-            },
-            required: ['dataMoatStrategy', 'exampleProduct']
-        }
-    },
-    required: ['title', 'aiAdvancementCore', 'weaponizedMethodologies', 'talentAcademyTransformation', 'aiOnlyProducts']
-};
-
-
-// --- DOMINANCE BLUEPRINT SCHEMA ---
-const aiPoweredSEOProtocolSchema = {
-    type: Type.OBJECT,
-    properties: {
-        keywordClusterAnalysis: {
-            type: Type.ARRAY,
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    clusterName: { type: Type.STRING },
-                    keywords: { type: Type.ARRAY, items: { type: Type.STRING } },
-                    searchIntent: { type: Type.STRING, description: "'Informational', 'Commercial', 'Transactional', or 'Navigational'" }
-                },
-                required: ['clusterName', 'keywords', 'searchIntent']
-            }
-        },
-        contentVelocityPlan: {
-            type: Type.ARRAY,
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    contentType: { type: Type.STRING, description: "'Blog Post', 'Video Script', 'Landing Page', or 'Tool'" },
-                    title: { type: Type.STRING },
-                    angle: { type: Type.STRING }
-                },
-                required: ['contentType', 'title', 'angle']
-            }
-        },
-        programmaticSEOAngle: {
-            type: Type.OBJECT,
-            properties: {
-                angleName: { type: Type.STRING },
-                description: { type: Type.STRING }
-            },
-            required: ['angleName', 'description']
-        },
-        highAuthorityBacklinkStrategy: {
-            type: Type.OBJECT,
-            properties: {
-                target: { type: Type.STRING },
-                outreachAngle: { type: Type.STRING }
-            },
-            required: ['target', 'outreachAngle']
-        },
-        competitorAnalysis: {
-            type: Type.OBJECT,
-            description: "An optional analysis of a competitor's SEO strategy, generated only if a competitor URL is provided.",
-            properties: {
-                competitorUrl: { type: Type.STRING },
-                weaknesses: {
-                    type: Type.ARRAY,
-                    items: {
-                        type: Type.OBJECT,
-                        properties: {
-                            weakness: { type: Type.STRING, description: "The specific SEO weakness identified." },
-                            explanation: { type: Type.STRING, description: "Why this is a weakness and how it can be exploited." }
-                        },
-                        required: ['weakness', 'explanation']
-                    }
-                },
-                counterStrategies: {
-                    type: Type.ARRAY,
-                    items: {
-                        type: Type.OBJECT,
-                        properties: {
-                            strategy: { type: Type.STRING, description: "The name of the counter-strategy." },
-                            actionableSteps: { type: Type.ARRAY, items: { type: Type.STRING }, description: "Specific, actionable steps to implement the counter-strategy." }
-                        },
-                        required: ['strategy', 'actionableSteps']
-                    }
-                }
-            },
-            required: ['competitorUrl', 'weaknesses', 'counterStrategies']
-        }
-    },
-    required: ['keywordClusterAnalysis', 'contentVelocityPlan', 'programmaticSEOAngle', 'highAuthorityBacklinkStrategy']
-};
-
-const phygitalSynergyProtocolSchema = {
-    type: Type.OBJECT,
-    properties: {
-        fieldOperatorToolkit: { type: Type.ARRAY, items: { type: Type.STRING } },
-        dataFlywheelEffect: { type: Type.STRING }
-    },
-    required: ['fieldOperatorToolkit', 'dataFlywheelEffect']
-};
-
-export const dominanceBlueprintSchema = {
-    type: Type.OBJECT,
-    properties: {
-        executiveSummary: { type: Type.STRING, description: "A C-level summary of the entire domination plan." },
-        conceptualImagePrompt: { type: Type.STRING, description: "A rich, descriptive prompt for an AI image generator to create a compelling conceptual image for this business." },
-        marketForecast: {
-            type: Type.ARRAY,
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    trend: { type: Type.STRING },
-                    rationale: { type: Type.STRING }
-                },
-                required: ['trend', 'rationale']
-            }
-        },
-        asymmetricDominationStrategy: {
-            type: Type.OBJECT,
-            properties: {
-                coreStrategy: { type: Type.STRING, description: "The brilliant, non-obvious core strategy for market domination." },
-                rationale: { type: Type.STRING },
-                cleverTactics: {
-                    type: Type.ARRAY,
-                    items: {
-                        type: Type.OBJECT,
-                        properties: {
-                            tacticName: { type: Type.STRING, description: "e.g., 'Engineering as Marketing', 'Infiltration via Media'." },
-                            description: { type: Type.STRING }
-                        },
-                        required: ['tacticName', 'description']
-                    }
-                }
-            },
-            required: ['coreStrategy', 'rationale', 'cleverTactics']
-        },
-        first100CustomersProtocol: { type: Type.ARRAY, items: { type: Type.STRING }, description: "A precise, actionable plan to achieve initial market traction." },
-        moatBuildingSequence: {
-            type: Type.ARRAY,
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    phase: { type: Type.STRING },
-                    description: { type: Type.STRING }
-                },
-                required: ['phase', 'description']
-            },
-            description: "A multi-phase plan to create a defensible, long-term competitive advantage."
-        },
-        aiAutomationProtocol: {
-            type: Type.OBJECT,
-            properties: {
-                protocol: { type: Type.STRING },
-                rationale: { type: Type.STRING }
-            },
-            required: ['protocol', 'rationale']
-        },
-        asymmetricJVProtocol: {
-            type: Type.OBJECT,
-            properties: {
-                idealPartnerProfile: { type: Type.STRING },
-                valueProposition: { type: Type.STRING },
-                outreachAngle: { type: Type.STRING }
-            },
-            required: ['idealPartnerProfile', 'valueProposition', 'outreachAngle']
-        },
-        consultingAngle: {
-            type: Type.OBJECT,
-            description: "A complete plan for selling this blueprint as a high-ticket consulting service.",
-            properties: {
-                positioningStatement: { type: Type.STRING, description: "How the consultant using this tool should position themselves." },
-                prospectPositioning: { type: Type.STRING, description: "How the business receiving this blueprint should position itself in the market." },
-                outreachAngle: { type: Type.STRING, description: "The exact angle to approach the business with this blueprint." },
-                pricingRecommendation: {
-                    type: Type.ARRAY,
-                    items: {
-                        type: Type.OBJECT,
-                        properties: {
-                            tier: { type: Type.STRING },
-                            price: { type: Type.STRING },
-                            description: { type: Type.STRING }
-                        },
-                        required: ['tier', 'price', 'description']
-                    }
-                },
-                salesPitchAsset: salesPitchAssetSchema
-            },
-            required: ['positioningStatement', 'prospectPositioning', 'outreachAngle', 'pricingRecommendation', 'salesPitchAsset']
-        },
-        unfairAdvantageSalesProtocol: unfairAdvantageSalesProtocolSchema,
-        clientAcquisitionEngine: clientAcquisitionEngineSchema,
-        phygitalSynergyProtocol: { ...phygitalSynergyProtocolSchema, description: "A strategy for businesses that combine physical services with digital AI. This is optional and should only be included if relevant to the business concept." },
-        aiPoweredSEOProtocol: aiPoweredSEOProtocolSchema,
-        proprietaryAiSymbiosis: proprietaryAiSymbiosisSchema,
-        valuationMultiplier: valuationMultiplierSchema,
-        methodology: { type: Type.ARRAY, items: { type: Type.STRING } }
-    },
-    required: ['executiveSummary', 'conceptualImagePrompt', 'marketForecast', 'asymmetricDominationStrategy', 'first100CustomersProtocol', 'moatBuildingSequence', 'aiAutomationProtocol', 'asymmetricJVProtocol', 'consultingAngle', 'unfairAdvantageSalesProtocol', 'clientAcquisitionEngine', 'aiPoweredSEOProtocol', 'proprietaryAiSymbiosis', 'valuationMultiplier', 'methodology']
-};
-
-export const phyGitalVideoStrategySchema = {
-    type: Type.OBJECT,
-    properties: {
-        videoTitle: { type: Type.STRING },
-        targetAudience: { type: Type.STRING },
-        coreMessage: { type: Type.STRING },
-        script: {
-            type: Type.ARRAY,
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    scene: { type: Type.NUMBER },
-                    visual: { type: Type.STRING },
-                    voiceover: { type: Type.STRING },
-                    duration: { type: Type.STRING }
-                },
-                required: ['scene', 'visual', 'voiceover', 'duration']
-            }
-        },
-        aiVideoPrompt: { type: Type.STRING, description: "A detailed prompt for a text-to-video AI model to generate the visuals." },
-        distributionPlan: { type: Type.STRING, description: "How and where to distribute this video for maximum impact." }
-    },
-    required: ['videoTitle', 'targetAudience', 'coreMessage', 'script', 'aiVideoPrompt', 'distributionPlan']
-};
-
-// --- LANDING PAGE ARCHITECT SCHEMA ---
-const landingPageSectionSchema = {
-    type: Type.OBJECT,
-    properties: {
-        sectionType: { type: Type.STRING, description: "'hero' | 'problem' | 'solution' | 'features' | 'socialProof' | 'callToAction' | 'faq'" },
-        headline: { type: Type.STRING },
-        subheadline: { type: Type.STRING },
-        body: { type: Type.STRING },
-        ctaButtonText: { type: Type.STRING },
-    },
-    required: ['sectionType', 'headline', 'body']
-};
-
-export const landingPageBlueprintSchema = {
-    type: Type.OBJECT,
-    properties: {
-        pageTitle: { type: Type.STRING, description: "The title for the HTML page." },
-        sections: {
-            type: Type.ARRAY,
-            items: landingPageSectionSchema
-        }
-    },
-    required: ['pageTitle', 'sections']
-};
-
-// --- ALPHA SIGNAL PROTOCOL SCHEMA ---
-const revenuePlaySchema = {
-    type: Type.OBJECT,
-    properties: {
-        playName: { type: Type.STRING },
-        probabilityOfSuccess: {
-            type: Type.OBJECT,
-            properties: {
-                score: { type: Type.NUMBER },
-                rationale: { type: Type.STRING }
-            },
-            required: ['score', 'rationale']
-        },
-        potentialRevenue: { type: Type.STRING },
-        requiredAssets: { type: Type.ARRAY, items: { type: Type.STRING } },
-        psychologicalEdge: {
-            type: Type.OBJECT,
-            properties: {
-                principle: { type: Type.STRING },
-                application: { type: Type.STRING }
-            },
-            required: ['principle', 'application']
-        },
-        executionSteps: { type: Type.ARRAY, items: { type: Type.STRING } },
-        aiAgentProtocol: {
-            type: Type.OBJECT,
-            properties: {
-                protocol: { type: Type.STRING },
-                rationale: { type: Type.STRING }
-            },
-            required: ['protocol', 'rationale']
-        }
-    },
-    required: ['playName', 'probabilityOfSuccess', 'potentialRevenue', 'requiredAssets', 'psychologicalEdge', 'executionSteps', 'aiAgentProtocol']
-};
-
+// --- Miscellaneous Reports ---
 export const alphaSignalReportSchema = {
     type: Type.OBJECT,
     properties: {
         executiveSummary: { type: Type.STRING },
         revenuePlays: {
             type: Type.ARRAY,
-            items: revenuePlaySchema
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    playName: { type: Type.STRING },
+                    probabilityOfSuccess: {
+                        type: Type.OBJECT,
+                        properties: {
+                            score: { type: Type.NUMBER },
+                            rationale: { type: Type.STRING }
+                        },
+                        required: ['score', 'rationale']
+                    },
+                    potentialRevenue: { type: Type.STRING },
+                    requiredAssets: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    psychologicalEdge: {
+                        type: Type.OBJECT,
+                        properties: {
+                            principle: { type: Type.STRING },
+                            application: { type: Type.STRING }
+                        },
+                        required: ['principle', 'application']
+                    },
+                    executionSteps: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    aiAgentProtocol: {
+                        type: Type.OBJECT,
+                        properties: {
+                            protocol: { type: Type.STRING },
+                            rationale: { type: Type.STRING }
+                        },
+                        required: ['protocol', 'rationale']
+                    }
+                },
+                required: ['playName', 'probabilityOfSuccess', 'potentialRevenue', 'requiredAssets', 'psychologicalEdge', 'executionSteps', 'aiAgentProtocol']
+            }
         },
         methodology: { type: Type.ARRAY, items: { type: Type.STRING } }
     },
     required: ['executiveSummary', 'revenuePlays', 'methodology']
-};
-
-// --- CHIMERIC AGENT PROTOCOL SCHEMA ---
-const highStakesSolutionSchema = {
-    type: Type.OBJECT,
-    properties: {
-        solutionName: { type: Type.STRING },
-        problemDomain: { type: Type.STRING },
-        aiLeveragePoint: { type: Type.STRING },
-        monetizationModel: { type: Type.STRING },
-        firstTouchProtocol: {
-            type: Type.OBJECT,
-            properties: {
-                wedge: { type: Type.STRING },
-                rationale: { type: Type.STRING }
-            },
-            required: ['wedge', 'rationale']
-        }
-    },
-    required: ['solutionName', 'problemDomain', 'aiLeveragePoint', 'monetizationModel', 'firstTouchProtocol']
 };
 
 export const chimericAgentReportSchema = {
@@ -1283,40 +714,28 @@ export const chimericAgentReportSchema = {
         subjectSynthesis: { type: Type.STRING },
         highStakesSolutions: {
             type: Type.ARRAY,
-            items: highStakesSolutionSchema
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    solutionName: { type: Type.STRING },
+                    problemDomain: { type: Type.STRING },
+                    aiLeveragePoint: { type: Type.STRING },
+                    monetizationModel: { type: Type.STRING },
+                    firstTouchProtocol: {
+                        type: Type.OBJECT,
+                        properties: {
+                            wedge: { type: Type.STRING },
+                            rationale: { type: Type.STRING }
+                        },
+                        required: ['wedge', 'rationale']
+                    }
+                },
+                required: ['solutionName', 'problemDomain', 'aiLeveragePoint', 'monetizationModel', 'firstTouchProtocol']
+            }
         },
         methodology: { type: Type.ARRAY, items: { type: Type.STRING } }
     },
     required: ['subjectSynthesis', 'highStakesSolutions', 'methodology']
-};
-
-// --- LONE WOLF PROTOCOL SCHEMA ---
-const loneWolfPlaySchema = {
-    type: Type.OBJECT,
-    properties: {
-        playName: { type: Type.STRING },
-        incomePotential: { type: Type.STRING },
-        timeToFirstCash: { type: Type.STRING },
-        requiredAssets: { type: Type.ARRAY, items: { type: Type.STRING } },
-        gatekeeperBypassTactic: {
-            type: Type.OBJECT,
-            properties: {
-                tactic: { type: Type.STRING },
-                rationale: { type: Type.STRING }
-            },
-            required: ['tactic', 'rationale']
-        },
-        executionSteps: { type: Type.ARRAY, items: { type: Type.STRING } },
-        aiAgentProtocol: {
-            type: Type.OBJECT,
-            properties: {
-                protocol: { type: Type.STRING },
-                rationale: { type: Type.STRING }
-            },
-            required: ['protocol', 'rationale']
-        }
-    },
-    required: ['playName', 'incomePotential', 'timeToFirstCash', 'requiredAssets', 'gatekeeperBypassTactic', 'executionSteps', 'aiAgentProtocol']
 };
 
 export const loneWolfReportSchema = {
@@ -1325,30 +744,55 @@ export const loneWolfReportSchema = {
         executiveSummary: { type: Type.STRING },
         loneWolfPlays: {
             type: Type.ARRAY,
-            items: loneWolfPlaySchema
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    playName: { type: Type.STRING },
+                    incomePotential: { type: Type.STRING },
+                    timeToFirstCash: { type: Type.STRING },
+                    requiredAssets: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    gatekeeperBypassTactic: {
+                        type: Type.OBJECT,
+                        properties: {
+                            tactic: { type: Type.STRING },
+                            rationale: { type: Type.STRING }
+                        },
+                        required: ['tactic', 'rationale']
+                    },
+                    executionSteps: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    aiAgentProtocol: {
+                        type: Type.OBJECT,
+                        properties: {
+                            protocol: { type: Type.STRING },
+                            rationale: { type: Type.STRING }
+                        },
+                        required: ['protocol', 'rationale']
+                    }
+                },
+                required: ['playName', 'incomePotential', 'timeToFirstCash', 'requiredAssets', 'gatekeeperBypassTactic', 'executionSteps', 'aiAgentProtocol']
+            }
         },
         methodology: { type: Type.ARRAY, items: { type: Type.STRING } }
     },
     required: ['executiveSummary', 'loneWolfPlays', 'methodology']
 };
 
-// --- GATEKEEPER BYPASS PROTOCOL SCHEMA ---
 export const gatekeeperBypassReportSchema = {
     type: Type.OBJECT,
     properties: {
         targetAudienceDeconstruction: {
             type: Type.OBJECT,
             properties: {
-                profile: { type: Type.STRING, description: "Who the biz-opp seeker is." },
-                wateringHoles: { type: Type.ARRAY, items: { type: Type.STRING }, description: "Where they congregate online." },
-                painPointsAndDesires: { type: Type.ARRAY, items: { type: Type.STRING }, description: "What they truly want." }
+                profile: { type: Type.STRING },
+                wateringHoles: { type: Type.ARRAY, items: { type: Type.STRING } },
+                painPointsAndDesires: { type: Type.ARRAY, items: { type: Type.STRING } }
             },
             required: ['profile', 'wateringHoles', 'painPointsAndDesires']
         },
         honeypotStrategy: {
             type: Type.OBJECT,
             properties: {
-                concept: { type: Type.STRING, description: "The core concept of the attraction mechanism." },
+                concept: { type: Type.STRING },
                 honeypotIdeas: {
                     type: Type.ARRAY,
                     items: {
@@ -1360,30 +804,25 @@ export const gatekeeperBypassReportSchema = {
                         required: ['name', 'description']
                     }
                 },
-                distributionPlan: { type: Type.STRING, description: "How to promote the honeypot." }
+                distributionPlan: { type: Type.STRING }
             },
             required: ['concept', 'honeypotIdeas', 'distributionPlan']
         },
         profitSplitJVProtocol: {
             type: Type.OBJECT,
             properties: {
-                idealPartnerProfile: { type: Type.STRING, description: "Who else has access to this audience." },
-                irresistibleOffer: { type: Type.STRING, description: "The value prop for the JV partner." },
-                outreachScript: { type: Type.STRING, description: "The script to approach potential partners." }
+                idealPartnerProfile: { type: Type.STRING },
+                irresistibleOffer: { type: Type.STRING },
+                outreachScript: { type: Type.STRING }
             },
             required: ['idealPartnerProfile', 'irresistibleOffer', 'outreachScript']
         },
-        productizationRoadmap: {
-            type: Type.ARRAY,
-            items: { type: Type.STRING },
-            description: "A step-by-step plan to turn audience engagement into a sellable product."
-        },
+        productizationRoadmap: { type: Type.ARRAY, items: { type: Type.STRING } },
         methodology: { type: Type.ARRAY, items: { type: Type.STRING } }
     },
     required: ['targetAudienceDeconstruction', 'honeypotStrategy', 'profitSplitJVProtocol', 'productizationRoadmap', 'methodology']
 };
 
-// --- CASHFLOW PROTOCOL SCHEMA ---
 export const cashflowProtocolReportSchema = {
     type: Type.OBJECT,
     properties: {
@@ -1454,8 +893,575 @@ export const cashflowProtocolReportSchema = {
     required: ['mindsetCalibration', 'highTicketOffer', 'prospectingDirective', 'closingScript', 'battlePlan48Hours', 'aiAgentProtocol']
 };
 
-// --- REAL ESTATE ALPHA SCHEMA ---
-const outreachScriptsSchema = {
+export const imageFoundrySchema = {
+    type: Type.OBJECT,
+    properties: {
+        images: {
+            type: Type.ARRAY,
+            items: { type: Type.STRING }
+        }
+    },
+    required: ['images']
+};
+
+export const salesCopilotSchema = {
+    type: Type.OBJECT,
+    properties: {
+        suggestedResponse: { type: Type.STRING },
+        psychologicalTactic: { type: Type.STRING }
+    },
+    required: ['suggestedResponse', 'psychologicalTactic']
+};
+
+export const sovereignEngineReportSchema = {
+    type: Type.OBJECT,
+    properties: {
+        workflowSummary: { type: Type.STRING },
+        executionLog: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    step: { type: Type.NUMBER },
+                    action: { type: Type.STRING },
+                    status: { type: Type.STRING }
+                },
+                required: ['step', 'action', 'status']
+            }
+        },
+        finalOutput: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    assetName: { type: Type.STRING },
+                    content: { type: Type.STRING }
+                },
+                required: ['assetName', 'content']
+            }
+        }
+    },
+    required: ['workflowSummary', 'executionLog', 'finalOutput']
+};
+
+export const arsenalProtocolSchema = {
+    type: Type.OBJECT,
+    properties: {
+        title: { type: Type.STRING },
+        description: { type: Type.STRING },
+        tooling: {
+            type: Type.OBJECT,
+            properties: {
+                bestInClass: {
+                    type: Type.OBJECT,
+                    properties: { name: { type: Type.STRING }, rationale: { type: Type.STRING } },
+                    required: ['name', 'rationale'],
+                },
+                costEffectiveAlternative: {
+                    type: Type.OBJECT,
+                    properties: { name: { type: Type.STRING }, rationale: { type: Type.STRING } },
+                    required: ['name', 'rationale'],
+                },
+                freeOrOpenSource: {
+                    type: Type.OBJECT,
+                    properties: { name: { type: Type.STRING }, rationale: { type: Type.STRING } },
+                    required: ['name', 'rationale'],
+                },
+            },
+            required: ['bestInClass', 'costEffectiveAlternative', 'freeOrOpenSource'],
+        },
+        serverlessFunctionCode: { type: Type.STRING },
+        requiredEnvVars: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    key: { type: Type.STRING },
+                    description: { type: Type.STRING },
+                },
+                required: ['key', 'description'],
+            },
+        },
+        agentApiCallProtocol: { type: Type.STRING },
+    },
+    required: ['title', 'description', 'tooling', 'serverlessFunctionCode', 'requiredEnvVars', 'agentApiCallProtocol'],
+};
+
+export const archimedesProtocolReportSchema = {
+    type: Type.OBJECT,
+    properties: {
+        theMandate: {
+            type: Type.OBJECT,
+            properties: {
+                title: { type: Type.STRING },
+                corePrinciple: { type: Type.STRING },
+                affirmation: { type: Type.STRING },
+            },
+            required: ['title', 'corePrinciple', 'affirmation'],
+        },
+        theSovereignFoundry: {
+            type: Type.OBJECT,
+            properties: {
+                title: { type: Type.STRING },
+                description: { type: Type.STRING },
+                workflow: { type: Type.ARRAY, items: { type: Type.STRING } },
+            },
+            required: ['title', 'description', 'workflow'],
+        },
+        theAgentCSuite: {
+            type: Type.OBJECT,
+            properties: {
+                title: { type: Type.STRING },
+                description: { type: Type.STRING },
+                aiAgentProtocol: {
+                    type: Type.OBJECT,
+                    properties: {
+                        protocol: { type: Type.STRING },
+                        rationale: { type: Type.STRING },
+                    },
+                    required: ['protocol', 'rationale'],
+                },
+            },
+            required: ['title', 'description', 'aiAgentProtocol'],
+        },
+        theOperatorsCockpit: {
+            type: Type.OBJECT,
+            properties: {
+                title: { type: Type.STRING },
+                description: { type: Type.STRING },
+                yourRole: { type: Type.ARRAY, items: { type: Type.STRING } },
+            },
+            required: ['title', 'description', 'yourRole'],
+        },
+        theSovereignArsenal: {
+            type: Type.OBJECT,
+            properties: {
+                title: { type: Type.STRING },
+                description: { type: Type.STRING },
+                communicationsProtocol: arsenalProtocolSchema,
+                visionProtocol: arsenalProtocolSchema,
+                dataAcquisitionProtocol: arsenalProtocolSchema,
+                voiceIntelligenceProtocol: arsenalProtocolSchema,
+                unconventionalToolsAndApis: {
+                    type: Type.OBJECT,
+                    properties: {
+                        title: { type: Type.STRING },
+                        description: { type: Type.STRING },
+                        tools: {
+                            type: Type.ARRAY,
+                            items: {
+                                type: Type.OBJECT,
+                                properties: {
+                                    name: { type: Type.STRING },
+                                    useCase: { type: Type.STRING },
+                                    agentInteractionProtocol: { type: Type.STRING },
+                                },
+                                required: ['name', 'useCase', 'agentInteractionProtocol'],
+                            },
+                        },
+                    },
+                    required: ['title', 'description', 'tools'],
+                },
+            },
+            required: ['title', 'description', 'communicationsProtocol', 'visionProtocol', 'dataAcquisitionProtocol', 'voiceIntelligenceProtocol', 'unconventionalToolsAndApis'],
+        }
+    },
+    required: ['theMandate', 'theSovereignFoundry', 'theAgentCSuite', 'theOperatorsCockpit', 'theSovereignArsenal'],
+};
+
+export const firstStrikeReportSchema = {
+    type: Type.ARRAY,
+    items: {
+        type: Type.OBJECT,
+        properties: {
+            archetypeDescription: { type: Type.STRING },
+            godTierDorkQueries: { type: Type.ARRAY, items: { type: Type.STRING } },
+            firstContactAngle: { type: Type.STRING }
+        },
+        required: ['archetypeDescription', 'godTierDorkQueries', 'firstContactAngle']
+    }
+};
+
+export const aiVideoFoundrySchema = {
+    type: Type.OBJECT,
+    properties: {
+        title: { type: Type.STRING },
+        directorsCut: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    scene: { type: Type.NUMBER },
+                    script: { type: Type.STRING },
+                    visualPrompts: {
+                        type: Type.ARRAY,
+                        items: {
+                            type: Type.OBJECT,
+                            properties: {
+                                type: { type: Type.STRING },
+                                prompt: { type: Type.STRING }
+                            },
+                            required: ['type', 'prompt']
+                        }
+                    },
+                    voiceoverScript: { type: Type.STRING },
+                    musicCue: { type: Type.STRING },
+                    overlayText: { type: Type.STRING }
+                },
+                required: ['scene', 'script', 'visualPrompts', 'voiceoverScript', 'musicCue', 'overlayText']
+            }
+        },
+        technicalImplementation: {
+            type: Type.OBJECT,
+            properties: {
+                techStack: {
+                    type: Type.ARRAY,
+                    items: {
+                        type: Type.OBJECT,
+                        properties: {
+                            name: { type: Type.STRING },
+                            rationale: { type: Type.STRING }
+                        },
+                        required: ['name', 'rationale']
+                    }
+                },
+                architecture: { type: Type.ARRAY, items: { type: Type.STRING } }
+            },
+            required: ['techStack', 'architecture']
+        },
+        saasMonetizationModel: {
+            type: Type.OBJECT,
+            properties: {
+                pricingTiers: {
+                    type: Type.ARRAY,
+                    items: {
+                        type: Type.OBJECT,
+                        properties: {
+                            name: { type: Type.STRING },
+                            price: { type: Type.STRING },
+                            description: { type: Type.STRING }
+                        },
+                        required: ['name', 'price', 'description']
+                    }
+                },
+                go_to_market_strategy: { type: Type.ARRAY, items: { type: Type.STRING } }
+            },
+            required: ['pricingTiers', 'go_to_market_strategy']
+        }
+    },
+    required: ['title', 'directorsCut', 'technicalImplementation', 'saasMonetizationModel']
+};
+
+/**
+ * FIX: Added missing dependency schemas and reordered declarations to ensure variables are defined before usage.
+ * Moved aiPoweredSEOProtocolSchema, unfairAdvantageSalesProtocolSchema, proprietaryAiSymbiosisSchema,
+ * valuationMultiplierSchema, and phygitalSynergyProtocolSchema before dominanceBlueprintSchema.
+ */
+
+export const aiPoweredSEOProtocolSchema = {
+    type: Type.OBJECT,
+    properties: {
+        keywordClusterAnalysis: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    clusterName: { type: Type.STRING },
+                    keywords: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    searchIntent: { type: Type.STRING }
+                },
+                required: ['clusterName', 'keywords', 'searchIntent']
+            }
+        },
+        contentVelocityPlan: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    contentType: { type: Type.STRING },
+                    title: { type: Type.STRING },
+                    angle: { type: Type.STRING }
+                },
+                required: ['contentType', 'title', 'angle']
+            }
+        },
+        programmaticSEOAngle: {
+            type: Type.OBJECT,
+            properties: {
+                angleName: { type: Type.STRING },
+                description: { type: Type.STRING }
+            },
+            required: ['angleName', 'description']
+        },
+        highAuthorityBacklinkStrategy: {
+            type: Type.OBJECT,
+            properties: {
+                target: { type: Type.STRING },
+                outreachAngle: { type: Type.STRING }
+            },
+            required: ['target', 'outreachAngle']
+        }
+    },
+    required: ['keywordClusterAnalysis', 'contentVelocityPlan', 'programmaticSEOAngle', 'highAuthorityBacklinkStrategy']
+};
+
+export const unfairAdvantageSalesProtocolSchema = {
+    type: Type.OBJECT,
+    properties: {
+        agoraAngle: {
+            type: Type.OBJECT,
+            properties: {
+                marketSophisticationLevel: { type: Type.STRING },
+                headlineAndHook: { type: Type.STRING },
+                coreBodyCopyAngle: { type: Type.STRING }
+            },
+            required: ['marketSophisticationLevel', 'headlineAndHook', 'coreBodyCopyAngle']
+        },
+        belfortStraightLine: {
+            type: Type.OBJECT,
+            properties: {
+                openingScript: { type: Type.STRING },
+                intelligenceGatheringQuestions: { type: Type.ARRAY, items: { type: Type.STRING } },
+                transitionToPresentation: { type: Type.STRING }
+            },
+            required: ['openingScript', 'intelligenceGatheringQuestions', 'transitionToPresentation']
+        },
+        fladlienOfferStack: {
+            type: Type.OBJECT,
+            properties: {
+                coreOffer: { type: Type.STRING },
+                premiumBonuses: {
+                    type: Type.ARRAY,
+                    items: {
+                        type: Type.OBJECT,
+                        properties: {
+                            name: { type: Type.STRING },
+                            value: { type: Type.STRING }
+                        },
+                        required: ['name', 'value']
+                    }
+                },
+                riskReversal: { type: Type.STRING },
+                urgencyDriver: { type: Type.STRING }
+            },
+            required: ['coreOffer', 'premiumBonuses', 'riskReversal', 'urgencyDriver']
+        },
+        bleedingNeckQualification: {
+            type: Type.OBJECT,
+            properties: {
+                filterQuestions: { type: Type.ARRAY, items: { type: Type.STRING } },
+                rationale: { type: Type.STRING }
+            },
+            required: ['filterQuestions', 'rationale']
+        }
+    },
+    required: ['agoraAngle', 'belfortStraightLine', 'fladlienOfferStack', 'bleedingNeckQualification']
+};
+
+export const proprietaryAiSymbiosisSchema = {
+    type: Type.OBJECT,
+    properties: {
+        title: { type: Type.STRING },
+        aiAdvancementCore: {
+            type: Type.OBJECT,
+            properties: {
+                description: { type: Type.STRING },
+                teamComposition: { type: Type.ARRAY, items: { type: Type.STRING } },
+                mission: { type: Type.STRING }
+            },
+            required: ['description', 'teamComposition', 'mission']
+        },
+        weaponizedMethodologies: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    vertical: { type: Type.STRING },
+                    toolName: { type: Type.STRING },
+                    description: { type: Type.STRING },
+                    impact: { type: Type.STRING }
+                },
+                required: ['vertical', 'toolName', 'description', 'impact']
+            }
+        },
+        talentAcademyTransformation: {
+            type: Type.OBJECT,
+            properties: {
+                description: { type: Type.STRING },
+                aiTutorsAndSimulators: {
+                    type: Type.OBJECT,
+                    properties: {
+                        name: { type: Type.STRING },
+                        description: { type: Type.STRING }
+                    },
+                    required: ['name', 'description']
+                },
+                aiPoweredVetting: { type: Type.STRING },
+                impact: { type: Type.STRING }
+            },
+            required: ['description', 'aiTutorsAndSimulators', 'aiPoweredVetting', 'impact']
+        },
+        aiOnlyProducts: {
+            type: Type.OBJECT,
+            properties: {
+                dataMoatStrategy: { type: Type.STRING },
+                exampleProduct: {
+                    type: Type.OBJECT,
+                    properties: {
+                        name: { type: Type.STRING },
+                        description: { type: Type.STRING },
+                        impact: { type: Type.STRING }
+                    },
+                    required: ['name', 'description', 'impact']
+                }
+            },
+            required: ['dataMoatStrategy', 'exampleProduct']
+        }
+    },
+    required: ['title', 'aiAdvancementCore', 'weaponizedMethodologies', 'talentAcademyTransformation', 'aiOnlyProducts']
+};
+
+export const valuationMultiplierSchema = {
+    type: Type.OBJECT,
+    properties: {
+        title: { type: Type.STRING },
+        multipleExpansionEvent: { type: Type.STRING },
+        valuationImpactAnalysis: {
+            type: Type.OBJECT,
+            properties: {
+                baseMultiple: { type: Type.STRING },
+                premiumMultiples: {
+                    type: Type.ARRAY,
+                    items: {
+                        type: Type.OBJECT,
+                        properties: {
+                            name: { type: Type.STRING },
+                            value: { type: Type.STRING },
+                            rationale: { type: Type.STRING }
+                        },
+                        required: ['name', 'value', 'rationale']
+                    }
+                },
+                finalMultipleRange: { type: Type.STRING },
+                exampleValuation: { type: Type.STRING }
+            },
+            required: ['baseMultiple', 'premiumMultiples', 'finalMultipleRange', 'exampleValuation']
+        }
+    },
+    required: ['title', 'multipleExpansionEvent', 'valuationImpactAnalysis']
+};
+
+export const phygitalSynergyProtocolSchema = {
+    type: Type.OBJECT,
+    properties: {
+        fieldOperatorToolkit: { type: Type.ARRAY, items: { type: Type.STRING } },
+        dataFlywheelEffect: { type: Type.STRING }
+    },
+    required: ['fieldOperatorToolkit', 'dataFlywheelEffect']
+};
+
+export const dominanceBlueprintSchema = {
+    type: Type.OBJECT,
+    properties: {
+        executiveSummary: { type: Type.STRING },
+        conceptualImagePrompt: { type: Type.STRING },
+        marketForecast: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    trend: { type: Type.STRING },
+                    rationale: { type: Type.STRING }
+                },
+                required: ['trend', 'rationale']
+            }
+        },
+        asymmetricDominationStrategy: {
+            type: Type.OBJECT,
+            properties: {
+                coreStrategy: { type: Type.STRING },
+                rationale: { type: Type.STRING },
+                cleverTactics: {
+                    type: Type.ARRAY,
+                    items: {
+                        type: Type.OBJECT,
+                        properties: {
+                            tacticName: { type: Type.STRING },
+                            description: { type: Type.STRING }
+                        },
+                        required: ['tacticName', 'description']
+                    }
+                }
+            },
+            required: ['coreStrategy', 'rationale', 'cleverTactics']
+        },
+        first100CustomersProtocol: { type: Type.ARRAY, items: { type: Type.STRING } },
+        moatBuildingSequence: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    phase: { type: Type.STRING },
+                    description: { type: Type.STRING }
+                },
+                required: ['phase', 'description']
+            }
+        },
+        aiAutomationProtocol: {
+            type: Type.OBJECT,
+            properties: {
+                protocol: { type: Type.STRING },
+                rationale: { type: Type.STRING }
+            },
+            required: ['protocol', 'rationale']
+        },
+        asymmetricJVProtocol: {
+            type: Type.OBJECT,
+            properties: {
+                idealPartnerProfile: { type: Type.STRING },
+                valueProposition: { type: Type.STRING },
+                outreachAngle: { type: Type.STRING }
+            },
+            required: ['idealPartnerProfile', 'valueProposition', 'outreachAngle']
+        },
+        consultingAngle: {
+            type: Type.OBJECT,
+            properties: {
+                positioningStatement: { type: Type.STRING },
+                prospectPositioning: { type: Type.STRING },
+                outreachAngle: { type: Type.STRING },
+                pricingRecommendation: {
+                    type: Type.ARRAY,
+                    items: {
+                        type: Type.OBJECT,
+                        properties: {
+                            tier: { type: Type.STRING },
+                            price: { type: Type.STRING },
+                            description: { type: Type.STRING }
+                        },
+                        required: ['tier', 'price', 'description']
+                    }
+                },
+                salesPitchAsset: salesPitchAssetSchema
+            },
+            required: ['positioningStatement', 'prospectPositioning', 'outreachAngle', 'pricingRecommendation', 'salesPitchAsset']
+        },
+        unfairAdvantageSalesProtocol: unfairAdvantageSalesProtocolSchema,
+        clientAcquisitionEngine: clientAcquisitionEngineSchema,
+        aiPoweredSEOProtocol: aiPoweredSEOProtocolSchema,
+        proprietaryAiSymbiosis: proprietaryAiSymbiosisSchema,
+        valuationMultiplier: valuationMultiplierSchema,
+        methodology: { type: Type.ARRAY, items: { type: Type.STRING } }
+    },
+    required: ['executiveSummary', 'conceptualImagePrompt', 'marketForecast', 'asymmetricDominationStrategy', 'first100CustomersProtocol', 'moatBuildingSequence', 'aiAutomationProtocol', 'asymmetricJVProtocol', 'consultingAngle', 'unfairAdvantageSalesProtocol', 'clientAcquisitionEngine', 'aiPoweredSEOProtocol', 'proprietaryAiSymbiosis', 'valuationMultiplier', 'methodology']
+};
+
+/**
+ * FIX: Added missing schemas realEstateAlphaReportSchema, edgarAnomalyReportSchema, 
+ * alphaAcquisitionSchema, and landingPageBlueprintSchema to satisfy geminiService expectations.
+ */
+
+export const outreachScriptsSchema = {
     type: Type.OBJECT,
     properties: {
         sms: { type: Type.STRING },
@@ -1499,7 +1505,7 @@ export const realEstateAlphaReportSchema = {
         },
         quantitativeModel: quantitativeModelSchema,
         dataVisualizationSuite: {
-             type: Type.OBJECT,
+            type: Type.OBJECT,
             properties: {
                 marketOpportunityChart: {
                     type: Type.OBJECT,
@@ -1519,7 +1525,7 @@ export const realEstateAlphaReportSchema = {
                             }
                         }
                     },
-                     required: ['title', 'data']
+                    required: ['title', 'data']
                 },
                 dealEconomicsChart: {
                     type: Type.OBJECT,
@@ -1544,8 +1550,8 @@ export const realEstateAlphaReportSchema = {
                     type: Type.OBJECT,
                     properties: {
                         address: { type: Type.STRING },
-                        imageUrl: { type: Type.STRING, description: "A placeholder URL for the image. The service will replace this." },
-                        imageGenerationPrompt: { type: Type.STRING, description: "A detailed prompt for an AI to generate a realistic image of this property." },
+                        imageUrl: { type: Type.STRING },
+                        imageGenerationPrompt: { type: Type.STRING },
                         stats: {
                             type: Type.ARRAY,
                             items: {
@@ -1639,7 +1645,7 @@ export const realEstateAlphaReportSchema = {
                             type: Type.OBJECT,
                             properties: {
                                 description: { type: Type.STRING },
-                                formula: { type: Type.STRING, description: "The mathematical formula for the scoring algorithm." },
+                                formula: { type: Type.STRING },
                                 factors: {
                                     type: Type.ARRAY,
                                     items: {
@@ -1713,197 +1719,306 @@ export const realEstateAlphaReportSchema = {
     required: ['esotericAlpha', 'quantitativeModel', 'dataVisualizationSuite', 'invincibleCompanyFramework', 'dealFlowEngine', 'investorPlaybook', 'proprietaryAiSymbiosis', 'valuationMultiplier', 'aiAgentProtocol']
 };
 
-// --- ARCHIMEDES PROTOCOL SCHEMA ---
-const arsenalProtocolSchema = {
+export const edgarAnomalyReportSchema = {
     type: Type.OBJECT,
     properties: {
-        title: { type: Type.STRING },
-        description: { type: Type.STRING },
-        tooling: {
-            type: Type.OBJECT,
-            properties: {
-                bestInClass: {
-                    type: Type.OBJECT,
-                    properties: { name: { type: Type.STRING }, rationale: { type: Type.STRING } },
-                    required: ['name', 'rationale'],
-                },
-                costEffectiveAlternative: {
-                    type: Type.OBJECT,
-                    properties: { name: { type: Type.STRING }, rationale: { type: Type.STRING } },
-                    required: ['name', 'rationale'],
-                },
-                freeOrOpenSource: {
-                    type: Type.OBJECT,
-                    properties: { name: { type: Type.STRING }, rationale: { type: Type.STRING } },
-                    required: ['name', 'rationale'],
-                },
-            },
-            required: ['bestInClass', 'costEffectiveAlternative', 'freeOrOpenSource'],
-        },
-        serverlessFunctionCode: { type: Type.STRING, description: "Complete, copy-pasteable Node.js code for a Vercel Serverless Function that provides this capability." },
-        requiredEnvVars: {
+        companyName: { type: Type.STRING },
+        summary: { type: Type.STRING },
+        keyFindings: {
             type: Type.ARRAY,
             items: {
                 type: Type.OBJECT,
                 properties: {
-                    key: { type: Type.STRING },
-                    description: { type: Type.STRING },
+                    finding: { type: Type.STRING },
+                    severity: { type: Type.STRING, description: "'High', 'Medium', or 'Low'" },
+                    details: { type: Type.STRING }
                 },
-                required: ['key', 'description'],
-            },
-        },
-        agentApiCallProtocol: { type: Type.STRING, description: "The precise JSON structure an AI agent needs to send to the serverless function to use it." },
-    },
-    required: ['title', 'description', 'tooling', 'serverlessFunctionCode', 'requiredEnvVars', 'agentApiCallProtocol'],
-};
-
-export const archimedesProtocolReportSchema = {
-    type: Type.OBJECT,
-    properties: {
-        theMandate: {
-            type: Type.OBJECT,
-            properties: {
-                title: { type: Type.STRING },
-                corePrinciple: { type: Type.STRING },
-                affirmation: { type: Type.STRING },
-            },
-            required: ['title', 'corePrinciple', 'affirmation'],
-        },
-        theSovereignFoundry: {
-            type: Type.OBJECT,
-            properties: {
-                title: { type: Type.STRING },
-                description: { type: Type.STRING },
-                workflow: { type: Type.ARRAY, items: { type: Type.STRING } },
-            },
-            required: ['title', 'description', 'workflow'],
-        },
-        theAgentCSuite: {
-            type: Type.OBJECT,
-            properties: {
-                title: { type: Type.STRING },
-                description: { type: Type.STRING },
-                aiAgentProtocol: {
-                    type: Type.OBJECT,
-                    properties: {
-                        protocol: { type: Type.STRING },
-                        rationale: { type: Type.STRING },
-                    },
-                    required: ['protocol', 'rationale'],
-                },
-            },
-            required: ['title', 'description', 'aiAgentProtocol'],
-        },
-        theOperatorsCockpit: {
-            type: Type.OBJECT,
-            properties: {
-                title: { type: Type.STRING },
-                description: { type: Type.STRING },
-                yourRole: { type: Type.ARRAY, items: { type: Type.STRING } },
-            },
-            required: ['title', 'description', 'yourRole'],
-        },
-        theSovereignArsenal: {
-            type: Type.OBJECT,
-            properties: {
-                title: { type: Type.STRING },
-                description: { type: Type.STRING },
-                communicationsProtocol: arsenalProtocolSchema,
-                visionProtocol: arsenalProtocolSchema,
-                dataAcquisitionProtocol: arsenalProtocolSchema,
-                voiceIntelligenceProtocol: arsenalProtocolSchema,
-                unconventionalToolsAndApis: {
-                    type: Type.OBJECT,
-                    properties: {
-                        title: { type: Type.STRING },
-                        description: { type: Type.STRING },
-                        tools: {
-                            type: Type.ARRAY,
-                            items: {
-                                type: Type.OBJECT,
-                                properties: {
-                                    name: { type: Type.STRING },
-                                    useCase: { type: Type.STRING },
-                                    agentInteractionProtocol: { type: Type.STRING },
-                                },
-                                required: ['name', 'useCase', 'agentInteractionProtocol'],
-                            },
-                        },
-                    },
-                    required: ['title', 'description', 'tools'],
-                },
-            },
-            required: ['title', 'description', 'communicationsProtocol', 'visionProtocol', 'dataAcquisitionProtocol', 'voiceIntelligenceProtocol', 'unconventionalToolsAndApis'],
-        }
-    },
-    required: ['theMandate', 'theSovereignFoundry', 'theAgentCSuite', 'theOperatorsCockpit', 'theSovereignArsenal'],
-};
-
-
-// --- FIRST STRIKE PROTOCOL SCHEMA ---
-export const firstStrikeReportSchema = {
-    type: Type.ARRAY,
-    items: {
-        type: Type.OBJECT,
-        properties: {
-            archetypeDescription: { type: Type.STRING, description: "A detailed description of the hyper-specific target archetype." },
-            godTierDorkQueries: { type: Type.ARRAY, items: { type: Type.STRING }, description: "A list of creative, complex search queries to find these individuals or companies." },
-            firstContactAngle: { type: Type.STRING, description: "A bespoke, psychologically-tuned outreach angle for this specific archetype." }
-        },
-        required: ['archetypeDescription', 'godTierDorkQueries', 'firstContactAngle']
-    }
-};
-
-// --- SOVEREIGN PROTOCOL SCHEMA ---
-const sovereignTaskSchema = {
-    type: Type.OBJECT,
-    properties: {
-        id: { type: Type.STRING },
-        brief: { type: Type.STRING },
-        status: { type: Type.STRING, description: "'Pending', 'Waiting', 'Executing', 'Completed', or 'Failed'" },
-        dependsOn: { type: Type.ARRAY, items: { type: Type.STRING }, description: "An optional array of task IDs that this task depends on." },
-        actionableOutput: {
-            type: Type.ARRAY,
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    type: { type: Type.STRING, description: "'copy', 'prompt', 'data', 'integration', or 'microToolBlueprint'" },
-                    title: { type: Type.STRING },
-                    content: { type: Type.STRING },
-                    url: { type: Type.STRING, description: "URL for 'integration' type" }
-                },
-                required: ['type', 'title', 'content']
+                required: ['finding', 'severity', 'details']
             }
         },
-        insight: { type: Type.STRING, description: "An educational insight or capability briefing related to the task." },
-        suggestedNextTask: { type: Type.STRING, description: "A pre-formulated brief for the next logical action." }
+        redFlags: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    flag: { type: Type.STRING },
+                    details: { type: Type.STRING }
+                },
+                required: ['flag', 'details']
+            }
+        },
+        sourceFilings: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    title: { type: Type.STRING },
+                    uri: { type: Type.STRING }
+                },
+                required: ['title', 'uri']
+            }
+        },
+        methodology: { type: Type.ARRAY, items: { type: Type.STRING } }
     },
-    required: ['id', 'brief', 'status']
+    required: ['companyName', 'summary', 'keyFindings', 'redFlags', 'sourceFilings', 'methodology']
 };
 
-const sovereignAgentSchema = {
+export const alphaAcquisitionSchema = {
     type: Type.OBJECT,
     properties: {
-        id: { type: Type.STRING },
-        agentType: { type: Type.STRING },
-        overallBrief: { type: Type.STRING },
-        status: { type: Type.STRING, description: "'Idle', 'Active', or 'Error'" },
-        tasks: {
+        channelPartnershipProtocol: {
+            type: Type.OBJECT,
+            properties: {
+                idealPartnerProfile: { type: Type.STRING },
+                aiPoweredSearchQueries: { type: Type.ARRAY, items: { type: Type.STRING } },
+                irresistiblePartnershipOffer: { type: Type.STRING }
+            },
+            required: ['idealPartnerProfile', 'aiPoweredSearchQueries', 'irresistiblePartnershipOffer']
+        },
+        buyingTriggerProtocol: {
             type: Type.ARRAY,
-            items: sovereignTaskSchema
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    triggerEvent: { type: Type.STRING },
+                    signalIntelligence: { type: Type.STRING },
+                    strategicApproach: { type: Type.STRING }
+                },
+                required: ['triggerEvent', 'signalIntelligence', 'strategicApproach']
+            }
         }
     },
-    required: ['id', 'agentType', 'overallBrief', 'status', 'tasks']
+    required: ['channelPartnershipProtocol', 'buyingTriggerProtocol']
+};
+
+export const landingPageSectionSchema = {
+    type: Type.OBJECT,
+    properties: {
+        sectionType: { type: Type.STRING, description: "'hero' | 'problem' | 'solution' | 'features' | 'socialProof' | 'callToAction' | 'faq'" },
+        headline: { type: Type.STRING },
+        subheadline: { type: Type.STRING },
+        body: { type: Type.STRING },
+        ctaButtonText: { type: Type.STRING },
+    },
+    required: ['sectionType', 'headline', 'body']
+};
+
+export const landingPageBlueprintSchema = {
+    type: Type.OBJECT,
+    properties: {
+        pageTitle: { type: Type.STRING },
+        sections: {
+            type: Type.ARRAY,
+            items: landingPageSectionSchema
+        }
+    },
+    required: ['pageTitle', 'sections']
+};
+
+export const aiVentureBlueprintSchema = {
+    type: Type.OBJECT,
+    properties: {
+        validatedOpportunity: {
+            type: Type.OBJECT,
+            properties: {
+                starvingCrowd: { type: Type.STRING },
+                aspirinProblem: { type: Type.STRING },
+                coreValueProposition: { type: Type.STRING }
+            },
+            required: ['starvingCrowd', 'aspirinProblem', 'coreValueProposition']
+        },
+        resultsInAdvanceTool: {
+            type: Type.OBJECT,
+            properties: {
+                toolName: { type: Type.STRING },
+                description: { type: Type.STRING },
+                dataAssetFilename: { type: Type.STRING },
+                dataAsset: { type: Type.STRING }
+            },
+            required: ['toolName', 'description', 'dataAssetFilename', 'dataAsset']
+        },
+        dataFeasibilityAnalysis: {
+            type: Type.OBJECT,
+            properties: {
+                feasibilityScore: { type: Type.STRING },
+                rationale: { type: Type.STRING },
+                potentialSources: {
+                    type: Type.ARRAY,
+                    items: {
+                        type: Type.OBJECT,
+                        properties: {
+                            name: { type: Type.STRING },
+                            type: { type: Type.STRING },
+                            notes: { type: Type.STRING }
+                        },
+                        required: ['name', 'type', 'notes']
+                    }
+                },
+                recommendation: { type: Type.STRING }
+            },
+            required: ['feasibilityScore', 'rationale', 'potentialSources', 'recommendation']
+        },
+        leadCaptureMechanism: {
+            type: Type.OBJECT,
+            properties: {
+                strategy: { type: Type.STRING },
+                implementation: { type: Type.STRING }
+            },
+            required: ['strategy', 'implementation']
+        },
+        aiSalesAgent: {
+            type: Type.OBJECT,
+            properties: {
+                persona: { type: Type.STRING },
+                triggerLogic: { type: Type.STRING },
+                openingScript: { type: Type.STRING },
+                knowledgeBasePrompt: { type: Type.STRING }
+            },
+            required: ['persona', 'triggerLogic', 'openingScript', 'knowledgeBasePrompt']
+        },
+        backendInstructions: {
+            type: Type.OBJECT,
+            properties: {
+                language: { type: Type.STRING },
+                filePath: { type: Type.STRING },
+                code: { type: Type.STRING },
+                deploymentSteps: { type: Type.ARRAY, items: { type: Type.STRING } }
+            },
+            required: ['language', 'filePath', 'code', 'deploymentSteps']
+        },
+        monetizationModel: {
+            type: Type.OBJECT,
+            properties: {
+                fullSolutionName: { type: Type.STRING },
+                description: { type: Type.STRING }
+            },
+            required: ['fullSolutionName', 'description']
+        },
+        ultimatePrompt: { type: Type.STRING },
+        methodology: { type: Type.ARRAY, items: { type: Type.STRING } }
+    },
+    required: ['validatedOpportunity', 'resultsInAdvanceTool', 'dataFeasibilityAnalysis', 'leadCaptureMechanism', 'aiSalesAgent', 'backendInstructions', 'monetizationModel', 'ultimatePrompt', 'methodology']
+};
+
+export const b2cDeconSchema = {
+    type: Type.OBJECT,
+    properties: {
+        influentialBrands: { type: Type.ARRAY, items: { type: Type.STRING } },
+        competitorBrands: { type: Type.ARRAY, items: { type: Type.STRING } },
+        definingInterests: { type: Type.ARRAY, items: { type: Type.STRING } },
+        customerPersonas: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    name: { type: Type.STRING },
+                    description: { type: Type.STRING }
+                },
+                required: ['name', 'description']
+            }
+        },
+        b2cBuyingTriggers: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    trigger: { type: Type.STRING },
+                    implication: { type: Type.STRING }
+                },
+                required: ['trigger', 'implication']
+            }
+        },
+        marketMindAnalysis: marketMindSchema,
+        methodology: { type: Type.ARRAY, items: { type: Type.STRING } }
+    },
+    required: ['influentialBrands', 'competitorBrands', 'definingInterests', 'customerPersonas', 'b2cBuyingTriggers', 'marketMindAnalysis', 'methodology']
+};
+
+export const competitiveDisplacementSchema = {
+    type: Type.OBJECT,
+    properties: {
+        trafficAnalysis: {
+            type: Type.OBJECT,
+            properties: {
+                marketPosition: { type: Type.STRING },
+                supportingSignals: { type: Type.ARRAY, items: { type: Type.STRING } }
+            },
+            required: ['marketPosition', 'supportingSignals']
+        },
+        aiPoweredWedge: {
+            type: Type.OBJECT,
+            properties: {
+                blindSpot: { type: Type.STRING },
+                wedgeIdea: { type: Type.STRING },
+                wedgeDescription: { type: Type.STRING }
+            },
+            required: ['blindSpot', 'wedgeIdea', 'wedgeDescription']
+        },
+        outreachCopy: {
+            type: Type.OBJECT,
+            properties: {
+                subjectLine: { type: Type.STRING },
+                body: { type: Type.STRING },
+                rvmScript: { type: Type.STRING },
+                textMessage: { type: Type.STRING }
+            },
+            required: ['subjectLine', 'body', 'rvmScript', 'textMessage']
+        },
+        quantitativeModel: quantitativeModelSchema,
+        dataVisualizationSuite: dataVisualizationSuiteForQuantSchema,
+        marketMindAnalysis: marketMindSchema,
+        methodology: { type: Type.ARRAY, items: { type: Type.STRING } }
+    },
+    required: ['trafficAnalysis', 'aiPoweredWedge', 'outreachCopy', 'quantitativeModel', 'dataVisualizationSuite', 'marketMindAnalysis', 'methodology']
+};
+
+export const videoStrategySchema = {
+    type: Type.OBJECT,
+    properties: {
+        script: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    scene: { type: Type.NUMBER },
+                    visual: { type: Type.STRING },
+                    voiceover: { type: Type.STRING }
+                },
+                required: ['scene', 'visual', 'voiceover']
+            }
+        },
+        videoGenerationPrompt: { type: Type.STRING },
+        distributionStrategy: { type: Type.STRING }
+    },
+    required: ['script', 'videoGenerationPrompt', 'distributionStrategy']
 };
 
 export const sovereignWorkforceSchema = {
     type: Type.ARRAY,
-    items: sovereignAgentSchema,
-    description: "A team of autonomous AI agents ready for deployment."
+    items: {
+        type: Type.OBJECT,
+        properties: {
+            id: { type: Type.STRING },
+            agentType: { type: Type.STRING },
+            overallBrief: { type: Type.STRING },
+            status: { type: Type.STRING },
+            tasks: {
+                type: Type.ARRAY,
+                items: {
+                    type: Type.OBJECT,
+                    properties: {
+                        id: { type: Type.STRING },
+                        brief: { type: Type.STRING },
+                        status: { type: Type.STRING }
+                    },
+                    required: ['id', 'brief', 'status']
+                }
+            }
+        },
+        required: ['id', 'agentType', 'overallBrief', 'status', 'tasks']
+    }
 };
 
-
-// --- MARKET MAP SCHEMA ---
 export const marketMapSchema = {
     type: Type.OBJECT,
     properties: {
@@ -1914,7 +2029,7 @@ export const marketMapSchema = {
                 type: Type.OBJECT,
                 properties: {
                     name: { type: Type.STRING },
-                    marketPosition: { type: Type.STRING, description: "'Leader', 'Challenger', 'Niche Specialist', or 'Emerging'" },
+                    marketPosition: { type: Type.STRING },
                     summary: { type: Type.STRING }
                 },
                 required: ['name', 'marketPosition', 'summary']
@@ -1949,210 +2064,48 @@ export const marketMapSchema = {
     required: ['executiveSummary', 'keyPlayers', 'audienceSegments', 'whitespaceOpportunities', 'methodology']
 };
 
-
-// --- UNIVERSAL SCHEMAS ---
-
-export const scoredProspectsSchema = {
-  type: Type.ARRAY,
-  items: {
-    type: Type.OBJECT,
-    properties: {
-      prospectInfo: { type: Type.STRING },
-      fitScore: { type: Type.NUMBER },
-      rationale: { type: Type.STRING }
-    },
-    required: ['prospectInfo', 'fitScore', 'rationale']
-  }
-};
-
 export const validatedProspectsSchema = {
-  type: Type.ARRAY,
-  items: {
-    type: Type.OBJECT,
-    properties: {
-      fullName: { type: Type.STRING },
-      validationStatus: { type: Type.STRING, description: "'Validated' or 'Needs Review'" },
-      validationRationale: { type: Type.STRING }
-    },
-    required: ['fullName', 'validationStatus', 'validationRationale']
-  }
-};
-
-const pricingTierSchema = {
-    type: Type.OBJECT,
-    properties: {
-        name: { type: Type.STRING },
-        pricePerMonth: { type: Type.STRING },
-        description: { type: Type.STRING },
-        features: { type: Type.ARRAY, items: { type: Type.STRING } }
-    },
-    required: ['name', 'pricePerMonth', 'description', 'features']
-};
-
-const pricingModelSchema = {
-    type: Type.OBJECT,
-    properties: {
-        tiers: { type: Type.ARRAY, items: pricingTierSchema },
-        additionalCharges: { type: Type.STRING }
-    },
-    required: ['tiers']
-};
-
-const productIdeaSchema = {
-    type: Type.OBJECT,
-    properties: {
-        ideaName: { type: Type.STRING },
-        description: { type: Type.STRING },
-        profitPotential: { type: Type.STRING, description: "A specific, quantified financial projection (e.g., '$250k - $500k ARR within 24 months')." },
-        financialNarrative: { type: Type.STRING, description: "A compelling narrative explaining the logic, assumptions (pricing, market size, conversion rate), and data supporting the projection, making it irrefutable." },
-        aiLeveragePoint: { type: Type.STRING, description: "A concrete example of how AI provides a 10x advantage in the product's delivery or its back-end operations." },
-        pricingModel: pricingModelSchema,
-        monetizationPathways: { type: Type.ARRAY, items: { type: Type.STRING } }
-    },
-    required: ['ideaName', 'description', 'profitPotential', 'financialNarrative', 'aiLeveragePoint', 'pricingModel', 'monetizationPathways']
-};
-
-const leadSourceProtocolSchema = {
-    type: Type.OBJECT,
-    properties: {
-        sourcePlatform: { type: Type.STRING, description: "The exact platform to find leads, e.g., 'LinkedIn Sales Navigator', 'Apollo.io', 'BuiltWith', 'Clutch.co'." },
-        filteringCriteria: { type: Type.ARRAY, items: { type: Type.STRING }, description: "The specific filters to apply on the platform." },
-        rationale: { type: Type.STRING, description: "Why this specific source and filter set will yield high-quality leads." }
-    },
-    required: ['sourcePlatform', 'filteringCriteria', 'rationale']
-};
-
-export const monetizationStrategySchema = {
-    type: Type.OBJECT,
-    properties: {
-        coreOpportunity: { type: Type.STRING },
-        productIdeas: {
-            type: Type.ARRAY,
-            items: productIdeaSchema
+    type: Type.ARRAY,
+    items: {
+        type: Type.OBJECT,
+        properties: {
+            fullName: { type: Type.STRING },
+            validationStatus: { type: Type.STRING },
+            validationRationale: { type: Type.STRING }
         },
-        go_to_market_strategy: { type: Type.ARRAY, items: { type: Type.STRING } },
-        leadSourceProtocol: {
-            type: Type.ARRAY,
-            items: leadSourceProtocolSchema
-        }
-    },
-    required: ['coreOpportunity', 'productIdeas', 'go_to_market_strategy', 'leadSourceProtocol']
+        required: ['fullName', 'validationStatus', 'validationRationale']
+    }
 };
 
-export const b2bPlaybookSchema = {
+export const aiCodeSchema = {
     type: Type.OBJECT,
     properties: {
-        positioningStatement: { type: Type.STRING },
-        brandingPersona: { type: Type.STRING },
-        idealClientProfile: { type: Type.ARRAY, items: { type: Type.STRING } },
-        irresistibleOffer: {
-            type: Type.OBJECT,
-            properties: {
-                offerName: { type: Type.STRING },
-                pricePoint: { type: Type.STRING },
-                components: { type: Type.ARRAY, items: { type: Type.STRING } },
-                salesPitchAsset: salesPitchAssetSchema
-            },
-            required: ['offerName', 'pricePoint', 'components', 'salesPitchAsset']
-        },
-        marketingFunnel: { type: Type.ARRAY, items: { type: Type.STRING } },
-        searchAndAcquisitionProtocol: {
-            type: Type.OBJECT,
-            properties: {
-                alphaSignal: { type: Type.STRING },
-                leveragePoint: { type: Type.STRING },
-                protocolSteps: { type: Type.ARRAY, items: { type: Type.STRING } }
-            },
-            required: ['alphaSignal', 'leveragePoint', 'protocolSteps']
-        },
-        clientAcquisitionEngine: clientAcquisitionEngineSchema,
-        finalWisdom: { type: Type.STRING }
+        generatedCode: { type: Type.STRING }
     },
-    required: ['positioningStatement', 'brandingPersona', 'idealClientProfile', 'irresistibleOffer', 'marketingFunnel', 'searchAndAcquisitionProtocol', 'clientAcquisitionEngine', 'finalWisdom']
+    required: ['generatedCode']
 };
 
-export const b2cPlaybookSchema = {
-     type: Type.OBJECT,
-    properties: {
-        positioningStatement: { type: Type.STRING },
-        brandingPersona: { type: Type.STRING },
-        idealClientProfile: { type: Type.ARRAY, items: { type: Type.STRING } },
-        irresistibleOffer: {
-            type: Type.OBJECT,
-            properties: {
-                offerName: { type: Type.STRING },
-                pricePoint: { type: Type.STRING },
-                components: { type: Type.ARRAY, items: { type: Type.STRING } },
-                salesPitchAsset: salesPitchAssetSchema
-            },
-            required: ['offerName', 'pricePoint', 'components', 'salesPitchAsset']
-        },
-        marketingFunnel: { type: Type.ARRAY, items: { type: Type.STRING } },
-        asymmetricWedgeStrategy: {
-            type: Type.OBJECT,
-            description: "A concrete plan to instantly leapfrog and disrupt entrenched B2C competitors.",
-            properties: {
-                 targetMicroTribe: { type: Type.STRING, description: "A hyper-specific, non-obvious customer group to capture."},
-                 asymmetricWedge: {
-                     type: Type.OBJECT,
-                     properties: {
-                        wedgeType: { type: Type.STRING, description: "'Product', 'Media', or 'Community'"},
-                        idea: { type: Type.STRING, description: "A concrete product or content idea designed to be irresistible ONLY to the micro-tribe."},
-                        rationale: { type: Type.STRING, description: "Why this wedge will work to capture the tribe's heart."}
-                     },
-                     required: ['wedgeType', 'idea', 'rationale']
-                 },
-                 infiltrationPlan: { type: Type.ARRAY, items: {type: Type.STRING}, description: "A direct-response media plan to deploy the wedge."}
-            },
-            required: ['targetMicroTribe', 'asymmetricWedge', 'infiltrationPlan']
-        },
-        finalWisdom: { type: Type.STRING }
-    },
-    required: ['positioningStatement', 'brandingPersona', 'idealClientProfile', 'irresistibleOffer', 'marketingFunnel', 'asymmetricWedgeStrategy', 'finalWisdom']
-};
-
-
-// --- EDGAR Anomaly Scanner Schema ---
-export const edgarAnomalyReportSchema = {
+export const phyGitalVideoStrategySchema = {
     type: Type.OBJECT,
     properties: {
-        companyName: { type: Type.STRING },
-        summary: { type: Type.STRING, description: "A concise executive summary of the findings." },
-        keyFindings: {
+        videoTitle: { type: Type.STRING },
+        targetAudience: { type: Type.STRING },
+        coreMessage: { type: Type.STRING },
+        script: {
             type: Type.ARRAY,
             items: {
                 type: Type.OBJECT,
                 properties: {
-                    finding: { type: Type.STRING, description: "The specific anomaly or point of interest." },
-                    severity: { type: Type.STRING, description: "'High', 'Medium', or 'Low'" },
-                    details: { type: Type.STRING, description: "A detailed explanation of the finding and its implications." },
+                    scene: { type: Type.NUMBER },
+                    visual: { type: Type.STRING },
+                    voiceover: { type: Type.STRING },
+                    duration: { type: Type.STRING }
                 },
-                required: ['finding', 'severity', 'details']
+                required: ['scene', 'visual', 'voiceover', 'duration']
             }
         },
-        redFlags: {
-            type: Type.ARRAY,
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    flag: { type: Type.STRING, description: "The specific red flag identified (e.g., 'Auditor Change', 'Unusual Related-Party Transaction')." },
-                    details: { type: Type.STRING, description: "Details about the red flag." },
-                },
-                required: ['flag', 'details']
-            }
-        },
-        sourceFilings: {
-            type: Type.ARRAY,
-            items: {
-                type: Type.OBJECT,
-                properties: {
-                    title: { type: Type.STRING, description: "The title of the source filing (e.g., 'Form 10-K for period ending 2023-12-31')." },
-                    uri: { type: Type.STRING, description: "The direct URL to the filing on the SEC EDGAR website." }
-                },
-                required: ['title', 'uri']
-            }
-        },
-        methodology: { type: Type.ARRAY, items: { type: Type.STRING } }
+        aiVideoPrompt: { type: Type.STRING },
+        distributionPlan: { type: Type.STRING }
     },
-    required: ['companyName', 'summary', 'keyFindings', 'redFlags', 'sourceFilings', 'methodology']
+    required: ['videoTitle', 'targetAudience', 'coreMessage', 'script', 'aiVideoPrompt', 'distributionPlan']
 };
